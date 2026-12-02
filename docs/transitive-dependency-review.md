@@ -1,5 +1,85 @@
 # Transitive dependency review
 
+## December 2 follow-up: CI SDK acquisition and WinGet COM
+
+### Setup .NET 6.1.0
+
+The [action's pinned implementation](https://github.com/actions/setup-dotnet/blob/0f4a354dd5547a28c70b7853dbd95d5b67886e73/src/installer.ts)
+checks the requested SDK and a runnable host under its install directory before
+going online when `check-latest: false`. The
+[global.json resolver](https://github.com/actions/setup-dotnet/blob/0f4a354dd5547a28c70b7853dbd95d5b67886e73/src/setup-dotnet.ts)
+retains the exact version with `rollForward: disable`. All six setup steps
+(CI, CodeQL and release) now opt into local reuse. A missing SDK still downloads;
+NuGet caching and the SDK/lockfile pins remain unchanged. Revisit if the
+repository switches to floating versions or cross-architecture installs.
+Executing the pinned action bundle locally against SDK 10.0.403 confirmed
+the early return, reported the exact SDK version, and skipped the download.
+
+The [previous CI run](https://github.com/harder/wingetscout/actions/runs/46797978067)
+spent 8 seconds in Linux setup, 43 in Windows build/test, 24 in x64 AOT and
+37 in ARM64 AOT (including package-cache restore in the Windows jobs).
+All downloaded the exact SDK; the LTS runtime pre-pass already found the
+installed runtime in roughly 1–2 seconds per job. Keep
+`skip-lts-prepass` at its default false: the small cold-path saving does not
+justify dropping the stable-host safeguard, especially when migrating to
+.NET 11. On a matching local SDK the check-latest fast path skips the pre-pass
+anyway. No claim of a cold-run speedup is made.
+
+### WinGet 1.30.310 is not a .NET 11 prerequisite
+
+Checked both [ComInterop](https://api.nuget.org/v3-flatcontainer/microsoft.windowspackagemanager.cominterop/index.json)
+and [InProcCom](https://api.nuget.org/v3-flatcontainer/microsoft.windowspackagemanager.inproccom/index.json)
+version indexes on December 2. Only InProcCom has 1.30.310; the newest matching
+pair remains 1.30.100-preview. Keep the released 1.29.380 pair for the .NET 11
+migration ([#94](https://github.com/harder/wingetscout/pull/94)), rather than
+combining a runtime change with a mismatched COM engine. Reconcile that draft
+with main's 2.6.0 and filesystem 23.1.0 versions when integrating it.
+
+The normalized
+[1.29.380 IDL](https://github.com/microsoft/winget-cli/blob/v1.29.380/src/Microsoft.Management.Deployment/PackageManager.idl)
+to [1.30.310 IDL](https://github.com/microsoft/winget-cli/blob/v1.30.310/src/Microsoft.Management.Deployment/PackageManager.idl)
+diff has only two changes: the contract changes from 29 to 30, and
+`InstallOptions.InstallDependenciesOnly` is added. No existing interfaces
+or members are removed. This is additive ABI evidence, not validation of
+mismatched packages or a guarantee that the registered server supports it.
+The projection supplies the managed API and Identity build's metadata;
+the engine supplies separate native deployment assets for the portable build.
+A successful mock AOT smoke cannot establish live activation or install behavior.
+The workflow-lint test now checks the two project package pins match, so a
+one-sided Dependabot update cannot pass this gate even if mock builds succeed.
+
+The [release candidate notes](https://github.com/microsoft/winget-cli/releases/tag/v1.30.310)
+also call out [open issue #6694](https://github.com/microsoft/winget-cli/issues/6694):
+multi-alias portable installs can fail and leave stale installed-package
+registration, blocking later installs. That is directly relevant to Scout's
+install/upgrade flows and another reason not to ship this RC. The release
+does contain worthwhile REST source matching/pagination fixes, portable alias
+improvements and [COM empty-enumeration handling](https://github.com/microsoft/winget-cli/pull/6496)
+for manual activation without a registered package. The latter returns an error
+instead of terminating the client; it does not establish SYSTEM support.
+
+Future work, separately from .NET 11:
+
+- CLI `--output-locale en-US` can make headings and diagnostic labels
+  predictable without changing manifest locale. Version/capability-gate it
+  independently of the bundled engine; keep existing parser fallbacks. Do
+  not modify global WinGet settings. This is the highest-value follow-up and
+  doesn't need a new COM projection.
+- Contract-30 dependencies-only install merits a dedicated opt-in action
+  and review/result text, not an automatic default. Guard at runtime for
+  Identity deployments on older registered App Installer. Existing
+  `InstallAsync` reports the requested package as installed; reusing that
+  success wording would be incorrect.
+- Source priority changes ambiguity resolution, not the API contract.
+  Keep Scout's explicit source/ID matching. Multi-package
+  `--ignore-unavailable` is not needed by the current per-package reviewed
+  batch workflow, which already records skipped/missing packages.
+- Wait for a matching stable projection and engine and resolution of the
+  portable regression. Independently validate locked restores, both AOT
+  architectures and packaging modes, live `--comdiag`/`--comsmoke` on
+  portable and registered MSIX, then reviewed representative installs,
+  upgrades, downloads and cancellations on a disposable Windows test host.
+
 ## November 18 follow-up
 
 Reviewed Dependabot PRs #83 and #89–#93 together. The selected updates are

@@ -47,6 +47,8 @@ jobs:
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
         with:
           global-json-file: global.json
+          # Reuse only the exact SDK pinned in global.json; download if absent.
+          check-latest: false
 
       - name: Restore
         run: dotnet restore tests/WinGetScout.Tests.csproj --locked-mode
@@ -98,6 +100,8 @@ jobs:
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
         with:
           global-json-file: global.json
+          # Reuse only the exact SDK pinned in global.json; download if absent.
+          check-latest: false
           cache: true
           cache-dependency-path: |
             packages.lock.json
@@ -190,6 +194,8 @@ jobs:
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
         with:
           global-json-file: global.json
+          # Reuse only the exact SDK pinned in global.json; download if absent.
+          check-latest: false
           cache: true
           cache-dependency-path: |
             packages.lock.json

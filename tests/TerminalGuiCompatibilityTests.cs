@@ -7,6 +7,85 @@ namespace WinGetScout.Tests;
 [Collection ("Terminal UI")]
 public sealed class TerminalGuiCompatibilityTests
 {
+    [Fact]
+    public void NativeSelectionTogglePreservesProgressAndWorksAcrossInputAndModalSessions ()
+    {
+        using ListNavigationTests.UiSession ui = new (AppMode.Installed, 4);
+        StatusBar footer = ui.Get<StatusBar> ("_statusBar");
+        ui.State.StatusMessage = "Refreshing packages";
+        ui.Invoke ("RefreshStatusBar");
+        Assert.False (ui.Application.Mouse.IsMouseDisabled);
+
+        ui.Press (KeyCode.F2);
+        Assert.True (ui.Application.Mouse.IsMouseDisabled);
+        Assert.True (footer.MouseSelectionMode);
+        Assert.Equal ("Refreshing packages", footer.Message);
+
+        ui.Press (KeyCode.CursorDown);
+        Assert.Equal (1, ui.Table.Value!.SelectedCell.Y);
+        ui.Press (new Key ('/'));
+        Assert.True (ui.Get<TextField> ("_filterInput").HasFocus);
+        ui.Press (KeyCode.F2);
+        Assert.False (ui.Application.Mouse.IsMouseDisabled);
+        Assert.False (footer.MouseSelectionMode);
+        Assert.True (ui.Get<TextField> ("_filterInput").HasFocus);
+
+        using Dialog modal = new () { Title = "Details", Width = 40, Height = 10 };
+        SessionToken session = ui.Application.Begin (modal)!;
+        try
+        {
+            ui.Press (KeyCode.F2);
+            Assert.True (ui.Application.Mouse.IsMouseDisabled);
+            Assert.True (footer.MouseSelectionMode);
+            Assert.Same (modal, ui.Application.TopRunnable);
+            ui.Press (KeyCode.F2);
+            Assert.False (ui.Application.Mouse.IsMouseDisabled);
+            Assert.False (footer.MouseSelectionMode);
+        }
+        finally { ui.Application.End (session); }
+
+        // A resize can hide the footer; the global restore shortcut must remain available.
+        ui.Press (KeyCode.F2);
+        ui.Window.Width = 60;
+        ui.Window.Height = 20;
+        ui.Application.LayoutAndDraw ();
+        Assert.True (ui.Get<TerminalSizeGuardView> ("_sizeGuard").Visible);
+        ui.Press (KeyCode.F2);
+        Assert.False (ui.Application.Mouse.IsMouseDisabled);
+    }
+
+    [Fact]
+    public void NativeSelectionFooterRemainsVisibleAtMinimumWidthAndKeepsStatus ()
+    {
+        string? previous = Environment.GetEnvironmentVariable ("DisableRealDriverIO");
+        Environment.SetEnvironmentVariable ("DisableRealDriverIO", "1");
+        try
+        {
+            using IApplication application = Application.Create ().Init (DriverRegistry.Names.ANSI);
+            application.Driver!.SetScreenSize (80, 24);
+            using Runnable window = new () { Width = Dim.Fill (), Height = Dim.Fill () };
+            StatusBar footer = new () { Width = Dim.Fill (), MouseSelectionMode = true, Message = "Installing package",
+                InstallSelectionCount = 99, Mode = AppMode.Search };
+            window.Add (footer);
+            SessionToken session = application.Begin (window)!;
+            try
+            {
+                application.LayoutAndDraw ();
+                string screen = application.Driver.ToString ()!;
+                Assert.Contains ("Installing package", screen);
+                Assert.Contains ("F2 Restore mouse", screen);
+                Assert.Contains ("Mouse off", screen);
+                footer.MouseSelectionMode = false;
+                footer.SetNeedsDraw ();
+                application.LayoutAndDraw ();
+                Assert.DoesNotContain ("F2 Restore mouse", application.Driver.ToString ());
+                Assert.Contains ("Installing package", application.Driver.ToString ());
+            }
+            finally { application.End (session); }
+        }
+        finally { Environment.SetEnvironmentVariable ("DisableRealDriverIO", previous); }
+    }
+
     [Theory]
     [InlineData ("plan")]
     [InlineData ("results")]

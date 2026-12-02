@@ -1,5 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 const monitor = require('./critical-dependencies.js');
 
 test('critical releases create one assigned issue each and stay quiet on later runs', async () => {
@@ -128,3 +130,55 @@ for (const installed of ['2.5.1-develop.81', '2.6.0-develop.61']) {
     } finally { global.fetch = originalFetch; }
   });
 }
+
+// Stable releases are valid baselines too: a previously published develop build
+// is not an update, but a subsequent backmerge is still worth reviewing.
+for (const [developPublished, expected] of [
+  ['2026-11-20T00:00:00Z', false],
+  ['2026-11-25T00:00:00Z', true],
+]) {
+  test(`stable baseline checks later develop publications (${expected}) and still monitors WinGet`, async () => {
+    const originalFetch = global.fetch;
+    const issues = [];
+    const releaseQueries = [];
+    const entry = (version, published) => ({ catalogEntry: { version, published } });
+    global.fetch = async () => ({ ok: true, json: async () => ({ items: [{ items: [
+      entry('2.6.0', '2026-11-24T00:00:00Z'),
+      entry('2.6.0-develop.197', developPublished),
+    ] }] }) });
+    const github = {
+      paginate: async () => issues,
+      rest: {
+        issues: {
+          getLabel: async () => ({}),
+          create: async issue => { issues.push(issue); return { data: issue }; },
+        },
+        repos: { listReleases: async ({ repo }) => {
+          releaseQueries.push(repo);
+          return { data: repo === 'Terminal.Gui' ? []
+            : [{ tag_name: 'v1.30.310', draft: false, prerelease: true }] };
+        } },
+      },
+    };
+    try {
+      await monitor({ github, context: { repo: { owner: 'harder', repo: 'wingetscout' } },
+        core: { info: () => {} },
+        projectText: '<PackageReference Include="Terminal.Gui" Version="2.6.0" />' });
+      assert.deepEqual(releaseQueries, expected ? ['Terminal.Gui', 'winget-cli'] : ['winget-cli']);
+      assert.deepEqual(issues.map(issue => issue.title), [
+        ...(expected ? ['Terminal.Gui develop update: 2.6.0-develop.197'] : []),
+        'WinGet preview release: v1.30.310',
+      ]);
+    } finally { global.fetch = originalFetch; }
+  });
+}
+
+test('the WinGet COM projection and in-process engine use matching versions', () => {
+  // The ordinary mock CI can pass with different COM package versions. Fail
+  // workflow-lint before a single-package Dependabot update can be merged.
+  const project = fs.readFileSync(path.join(__dirname, '../../WinGetScout.csproj'), 'utf8');
+  const projection = /<PackageReference Include="Microsoft\.WindowsPackageManager\.ComInterop" Version="([^"]+)"/.exec(project);
+  const engine = /<PackageReference Include="Microsoft\.WindowsPackageManager\.InProcCom" Version="([^"]+)"/.exec(project);
+  assert.ok(projection && engine, 'Both WinGet COM package references must be present');
+  assert.equal(engine[1], projection[1], 'Upgrade the WinGet COM projection and engine together');
+});

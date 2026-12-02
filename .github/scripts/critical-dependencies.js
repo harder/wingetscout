@@ -58,7 +58,8 @@ async function createOnce(github, core, owner, repo, title, body) {
 async function checkTerminalGui(github, core, owner, repo, project) {
   const match = /<PackageReference Include="Terminal\.Gui" Version="([^"]+)"/.exec(project);
   if (!match) throw new Error('Terminal.Gui PackageReference was not found');
-  if (!developVersion(match[1])) throw new Error(`Expected a Terminal.Gui develop prerelease, got ${match[1]}`);
+  if (!developVersion(match[1]) && !/^\d+\.\d+\.\d+$/.test(match[1]))
+    throw new Error(`Expected a Terminal.Gui stable or develop version, got ${match[1]}`);
 
   const response = await fetch('https://api.nuget.org/v3/registration5-gz-semver2/terminal.gui/index.json', {
     signal: AbortSignal.timeout(15000),
@@ -78,9 +79,10 @@ async function checkTerminalGui(github, core, owner, repo, project) {
   const latest = latestDevelop(entries);
   if (!latest) throw new Error('No Terminal.Gui develop versions found');
   const installed = entries.find(entry => entry.catalogEntry?.version === match[1])?.catalogEntry;
-  if (!installed) throw new Error(`NuGet publication date missing for ${match[1]}`);
+  if (!installed || !Number.isFinite(Date.parse(installed.published)) || Date.parse(installed.published) <= 0)
+    throw new Error(`NuGet publication date missing for ${match[1]}`);
   if (Date.parse(latest.published) <= Date.parse(installed.published)) {
-    core.info(`Terminal.Gui develop is current: ${match[1]}`);
+    core.info(`No develop package published since Terminal.Gui ${match[1]}`);
     return;
   }
   const { data: releases } = await github.rest.repos.listReleases({

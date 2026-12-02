@@ -26,6 +26,14 @@ detail pane. Use `←`/`→` or `1`/`2`/`3` to switch tabs, `↑`/`↓` or
 `Home`/`End` to jump to the first or last row. Moving beyond either end keeps
 focus in the list. Use `Tab`/`Shift+Tab` to move focus between list and
 detail. You can also click a tab or package row and scroll with the mouse.
+In builds with the F2 text-selection shortcut, press `F2` to pause Scout's
+mouse controls and select visible text (such as a package ID or diagnostic
+message) with your terminal's own selection gestures. Use the terminal's copy
+shortcut (for example Ctrl+Shift+C in Windows Terminal, not Scout's Ctrl+C
+quit shortcut), then press `F2` again
+to restore Scout's mouse controls. Keyboard navigation still works, including
+inside dialogs; the footer indicates when mouse controls are paused. Native
+selection requires the ANSI driver and terminal support.
 
 In Search, `/` or `s` opens a package query. In Installed or Upgrades, it
 filters the current list. `f` cycles the configured package sources and `r`

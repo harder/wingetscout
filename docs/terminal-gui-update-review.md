@@ -1,5 +1,57 @@
 # Terminal.Gui update review
 
+## December 2 follow-up: 2.6.0
+
+Scout now references stable 2.6.0. The
+[actual package-source comparison](https://github.com/tui-cs/Terminal.Gui/compare/84ea67cb4b43c3e711b54dfb46d3facce078f292...v2.6.0)
+contains only 16 commits beyond our previous develop.183 baseline. The much
+longer 2.5.0-to-2.6.0 changelog includes fixes Scout had already adopted.
+
+- [Theme cache and overlay binding improvements](https://github.com/tui-cs/Terminal.Gui/pull/5776)
+  and [redundant cursor-write elimination](https://github.com/tui-cs/Terminal.Gui/pull/5773)
+  benefit Scout's theme changes and frequent progress redraw automatically.
+  No new cache or cursor management is needed in Scout.
+- [Title hotkey reassignment](https://github.com/tui-cs/Terminal.Gui/pull/5761)
+  and [automatic hotkey opt-out](https://github.com/tui-cs/Terminal.Gui/pull/5794)
+  improve menu/shortcut bookkeeping. Keep explicit approval and navigation
+  bindings; Scout uses custom tabs and an action-list dialog, not MenuBar or
+  PopoverMenu, so their new submenu handling and reopen API do not apply.
+  The existing hidden approval and dialog navigation regressions pass.
+- Arrange-mode and TabView border fixes do not justify replacing Scout's
+  custom tabs or enabling arrange mode in the main workspace.
+- The new stable build also updates Wcwidth and TextMateSharp. Column widths
+  remain delegated to Terminal.Gui; the separately measured allocation
+  improvement to Scout's clipping is already in the .NET 11 migration.
+
+**Adopt native selection:** [upstream mouse reporting support](https://github.com/tui-cs/Terminal.Gui/pull/5723)
+is also present in develop.183, but Scout had not exposed it. F2 now switches
+the instance mouse setting on the UI thread. With the default ANSI driver,
+the terminal can select visible IDs, metadata, and diagnostic text; F2
+restores clicking and wheel scrolling. The global key works in input fields
+and modal sessions. The footer prioritizes the restore shortcut without
+overwriting operation status or progress. This uses the toolkit's managed
+mouse release and terminal cleanup, not raw escape sequences in Scout.
+
+**Do not adopt inline mode now:** styled output, live-region shrink and
+resize preservation are useful if we add a compact transcript UI later.
+They do not apply to the current fullscreen browser. Custom file icon
+providers are unnecessary for the diagnostics SaveDialog; package
+descriptions remain literal text rather than untrusted Markdown.
+
+**Fix the monitor:** the daily critical dependency script previously rejected
+stable versions before it could check WinGet releases. It accepts a stable or
+develop baseline now, compares NuGet publication dates, and still finds
+develop builds published after a stable release. Two new Node cases verify
+both sides of that comparison and continued WinGet monitoring.
+
+Local validation: 759 managed tests and 17 Node tests passed. A real Linux
+PTY run of the mock application observed enabling mouse reporting at startup,
+F2 disabling it, a second F2 restoring it, then another F2 and Ctrl+Q exiting
+cleanly with reporting disabled. The footer appeared during selection.
+Driverless tests also verify input-field and modal toggling and footer
+rendering at minimum width. Native selection/copy in a physical Windows
+terminal still requires manual verification.
+
 ## November 1 follow-up: develop.183
 
 Update current `main` from `2.5.1-develop.171` to `2.5.1-develop.183` for
