@@ -189,11 +189,11 @@
       },
       "System.IO.Abstractions": {
         "type": "Transitive",
-        "resolved": "23.0.0",
-        "contentHash": "lMBdXRPdCL95QKrmhK7hthyF3CZblVcU1JBGjZyYpkGlw/Mnrw4GZeP6S4rzkm4oKpa4lUecNInKCLs8+6HI5Q==",
+        "resolved": "23.1.0",
+        "contentHash": "QsO1BbLR5TLX6TaNj9PaazubbgcxKEQCjGNGQJmH078wdJZJTlhCQ4ymDVaCcuy+emjq/1HK44PM54Bcw+GgFg==",
         "dependencies": {
-          "TestableIO.System.IO.Abstractions": "23.0.0",
-          "TestableIO.System.IO.Abstractions.Wrappers": "23.0.0"
+          "TestableIO.System.IO.Abstractions": "23.1.0",
+          "TestableIO.System.IO.Abstractions.Wrappers": "23.1.0"
         }
       },
       "System.IO.Pipelines": {
@@ -222,64 +222,64 @@
       },
       "Terminal.Gui": {
         "type": "Transitive",
-        "resolved": "2.5.1-develop.183",
-        "contentHash": "ed3ETor5lofjsJRhd53XgwwcTgFkrM83Y7CUq2Ul/OsfAfmfGC4Oe8vKnnDP2lN/cJssrdZC6Vo/brFcUyMnSA==",
+        "resolved": "2.6.0",
+        "contentHash": "+A+0zeO8s2QSa9gJAtti9VyEYNky0xqSaG480nl3s8Y/FkK70Le52F00rk0UemPRp6cimMd/a+Um8RCzjGfv+g==",
         "dependencies": {
           "ColorHelper": "1.8.1",
           "JetBrains.Annotations": "2026.2.0",
           "Markdig": "1.4.2",
-          "Microsoft.Extensions.Configuration": "10.0.13",
-          "Microsoft.Extensions.Configuration.Binder": "10.0.13",
-          "Microsoft.Extensions.Configuration.Json": "10.0.13",
-          "Microsoft.Extensions.Logging.Abstractions": "10.0.7",
-          "Microsoft.Extensions.Options": "10.0.13",
-          "System.IO.Abstractions": "22.2.0",
-          "TextMateSharp": "2.0.4",
-          "TextMateSharp.Grammars": "2.0.4",
-          "Wcwidth": "4.0.1"
+          "Microsoft.Extensions.Configuration": "11.0.0",
+          "Microsoft.Extensions.Configuration.Binder": "11.0.0",
+          "Microsoft.Extensions.Configuration.Json": "11.0.0",
+          "Microsoft.Extensions.Logging.Abstractions": "11.0.0",
+          "Microsoft.Extensions.Options": "11.0.0",
+          "System.IO.Abstractions": "23.0.1",
+          "TextMateSharp": "2.0.5",
+          "TextMateSharp.Grammars": "2.0.5",
+          "Wcwidth": "5.0.2"
         }
       },
       "TestableIO.System.IO.Abstractions": {
         "type": "Transitive",
-        "resolved": "23.0.0",
-        "contentHash": "xodhCNREe8aUgwqeN372r/CF6uOowyHfC5hgBIvs7Taax9p5v/z6PC8fA/weEDxZyJzzjxcpT8vf4xQdcq+2ug==",
+        "resolved": "23.1.0",
+        "contentHash": "qjFP81HmvWUknpayYKNrwssB9OOaFjZlURL3pXuuAkRJ7ppmlGMX3M4Gj/MOcfHivi+LYoGk83dchqTecyK8Nw==",
         "dependencies": {
-          "Testably.Abstractions.FileSystem.Interface": "11.0.0"
+          "Testably.Abstractions.FileSystem.Interface": "11.1.0"
         }
       },
       "TestableIO.System.IO.Abstractions.Wrappers": {
         "type": "Transitive",
-        "resolved": "23.0.0",
-        "contentHash": "WfbIVmdi/Yh3eKLDzprsctUXziXVP60lPfPRrAFxR+YPT++yGpsgBsen0vC5N3HeXANCHP7xRukgn/kZcUqusg==",
+        "resolved": "23.1.0",
+        "contentHash": "GQLGGQQ11UPcP2dKmmNqRtynom5i7TLI+gJosfxAazuH4KObUQv19DxCugO9YFxvTCRk6QCm02Tb/EYYg8oJkw==",
         "dependencies": {
-          "Testably.Abstractions.FileSystem.Interface": "11.0.0"
+          "Testably.Abstractions.FileSystem.Interface": "11.1.0"
         }
       },
       "Testably.Abstractions.FileSystem.Interface": {
         "type": "Transitive",
-        "resolved": "11.0.0",
-        "contentHash": "bHE3UgieMizRsrzHYsWOLGMVjDmy0yx1PTv4QMgoAi3GU+vw2tJZ/jR5woIZ6Et6H0Hvhwriv6XSgwoZV9bU0A=="
+        "resolved": "11.1.0",
+        "contentHash": "ijeocqwxQWPlcneMvPrPvKbVMTVtqwp3lAOZXuAtMGJFKmzFnFc7W02QsIi8bEZDkpK8ubTz7tLAoSaYVIo7Ng=="
       },
       "TextMateSharp": {
         "type": "Transitive",
-        "resolved": "2.0.4",
-        "contentHash": "5Pvn+A4zb1IF+ACAVhgw1aGf9kTyx6j7v5hdup7nCS89Nzby8KQAlCfQ54VC/GAsEoQwh4zKa5MKlAaql8nkPg==",
+        "resolved": "2.0.5",
+        "contentHash": "nzoxbQsoB1jNtZVTF+bwc4/hbC3L8RDvWkjvV00p5o0MzViyHYPFxWo3wUXIrpH00it6cEFw7h6hbT9jJX0aeg==",
         "dependencies": {
           "Onigwrap": "1.0.11"
         }
       },
       "TextMateSharp.Grammars": {
         "type": "Transitive",
-        "resolved": "2.0.4",
-        "contentHash": "jzOY00q5u5Vs4L9n2m2PnRZDGwWt2uwkOLh7qlVdCx1kkGSn5eaW5XgnYCyTzEbsCwLV2xlEolnNkr/wuIMAbA==",
+        "resolved": "2.0.5",
+        "contentHash": "s7YZZokJxVtKeWyU3xc11lDJwZpKZfRZt82+5YVALZr+R4bhhxd9o2yDqyywyAMQvYBMIug7IDcmGa/T/MUXbA==",
         "dependencies": {
-          "TextMateSharp": "2.0.4"
+          "TextMateSharp": "2.0.5"
         }
       },
       "Wcwidth": {
         "type": "Transitive",
-        "resolved": "4.0.1",
-        "contentHash": "PMU8u3pGf9nUkee39KMrB8qqId7u7kyGWaZpOh9E4Mal3xChq+relS/hHQOicGAswyzi7F5DjXjac0mTnRBX8Q=="
+        "resolved": "5.0.2",
+        "contentHash": "QdEuJpQoHlhHWaYjwlAaFerFcd4cmejvL41EV2ogQB7vIQxLrIKK9m37qN+24HlgyHw2ou+r/Y9rHoWxAsVBRQ=="
       },
       "xunit.analyzers": {
         "type": "Transitive",
@@ -358,8 +358,8 @@
           "Microsoft.Extensions.Configuration.Json": "[11.0.0, )",
           "Microsoft.Extensions.Logging.Abstractions": "[11.0.0, )",
           "Microsoft.Extensions.Options": "[11.0.0, )",
-          "System.IO.Abstractions": "[23.0.0, )",
-          "Terminal.Gui": "[2.5.1-develop.183, )"
+          "System.IO.Abstractions": "[23.1.0, )",
+          "Terminal.Gui": "[2.6.0, )"
         }
       }
     }
