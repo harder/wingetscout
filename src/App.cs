@@ -328,6 +328,17 @@ public sealed partial class App : Window
             return;
         }
 
+        // Terminal.Gui's ANSI driver relinquishes terminal mouse reporting, allowing the
+        // terminal to select visible text. Keep the toggle global so it works in nested dialogs
+        // and input fields, and can restore the mouse even when the window is too small.
+        if (key.KeyCode == KeyCode.F2 && App is { } app)
+        {
+            app.Mouse.IsMouseDisabled = !app.Mouse.IsMouseDisabled;
+            RefreshStatusBar ();
+            key.Handled = true;
+            return;
+        }
+
         if (_sizeGuard.Visible)
         {
             if (key.AsRune.Value is 'q' or 'Q'
@@ -1312,6 +1323,7 @@ public sealed partial class App : Window
 
     private void RefreshStatusBar ()
     {
+        _statusBar.MouseSelectionMode = App?.Mouse.IsMouseDisabled == true;
         _statusBar.Mode = _state.Mode;
         _statusBar.InputMode = _state.InputMode;
         _statusBar.SourceFilter = _state.SourceFilter;

@@ -29,6 +29,8 @@ jobs:
         if: matrix.language == 'csharp'
         with:
           global-json-file: global.json
+          # Reuse only the exact SDK pinned in global.json; download if absent.
+          check-latest: false
       - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4
         with:
           languages: ${{ matrix.language }}

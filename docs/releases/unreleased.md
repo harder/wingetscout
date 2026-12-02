@@ -1,5 +1,10 @@
 # Unreleased
 
+- Updated to stable Terminal.Gui 2.6.0. Press F2 to select and copy visible
+  text with the terminal, then F2 again to restore Scout mouse controls.
+  See the [Terminal.Gui review](../terminal-gui-update-review.md).
+- Fixed the critical dependency monitor for stable Terminal.Gui versions and
+  enabled exact-pinned SDK reuse in CI and release workflows.
 - Updated Markdig, filesystem abstractions, Microsoft.Extensions, xUnit, MTP,
   and the test-only async-interface dependency. Retained the Application Insights
   2.x compatibility bound; MTP 2.5.3 still uses an API removed in 3.x. See the

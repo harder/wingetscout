@@ -174,6 +174,7 @@ public sealed class StatusBar : View
     public string Message { get; set; } = string.Empty;
     public bool IsError { get; set; }
     public bool IsLoading { get; set; }
+    public bool MouseSelectionMode { get; set; }
     public int Tick { get; set; }
     public int InstallSelectionCount { get; set; }
     public int UpgradeSelectionCount { get; set; }
@@ -187,9 +188,9 @@ public sealed class StatusBar : View
     private static readonly string [] _searchInputHints = ["Esc Close", "Enter Search", "Ctrl+U Clear", "←→ Tabs"];
     private static readonly string [] _filterInputHints = ["Esc Clear", "Enter Done", "Ctrl+U Clear", "Bksp Del", "←→ Tabs"];
     private static readonly string [] _versionInputHints = ["Esc Cancel", "Enter Confirm", "Ctrl+U Clear"];
-    private static readonly string [] _searchHints = ["/ Search", "f Source", "r Refresh", "Spc Select", "g Sets", "B Install sel", "L Runs", "m Actions", "←→ Tabs", "? Help", "q Quit"];
-    private static readonly string [] _installedHints = ["/ Filter", "f Source", "p Pin", "P Pins", "r Refresh", "L Runs", "m Actions", "←→ Tabs", "? Help", "q Quit"];
-    private static readonly string [] _upgradeHints = ["/ Filter", "f Source", "p Pin", "P Pins", "r Refresh", "Spc Select", "U Upgrade sel", "C Checks", "L Runs", "m Actions", "←→ Tabs", "? Help", "q Quit"];
+    private static readonly string [] _searchHints = ["/ Search", "f Source", "r Refresh", "Spc Select", "g Sets", "B Install sel", "L Runs", "F2 Select text", "m Actions", "←→ Tabs", "? Help", "q Quit"];
+    private static readonly string [] _installedHints = ["/ Filter", "f Source", "p Pin", "P Pins", "r Refresh", "L Runs", "F2 Select text", "m Actions", "←→ Tabs", "? Help", "q Quit"];
+    private static readonly string [] _upgradeHints = ["/ Filter", "f Source", "p Pin", "P Pins", "r Refresh", "Spc Select", "U Upgrade sel", "C Checks", "L Runs", "F2 Select text", "m Actions", "←→ Tabs", "? Help", "q Quit"];
 
     /// <summary>Render a compact fixed-width progress bar like <c>▕████░░░░░░▏  42%</c>.</summary>
     private static string RenderBar (double fraction)
@@ -221,6 +222,16 @@ public sealed class StatusBar : View
         SetAttribute (msgAttr);
         Move (0, 0);
         AddStr (msg);
+
+        if (MouseSelectionMode)
+        {
+            // The restore shortcut must not disappear behind filter/selection badges,
+            // even during a background operation or in a narrow window.
+            SetAttribute (new (Theme.Accent, Theme.Surface, TextStyle.Bold));
+            Move (0, 1);
+            AddStr (UiText.TakeColumns (NativeSelectionHint, Viewport.Width));
+            return true;
+        }
 
         int x0 = 0;
 
@@ -277,6 +288,8 @@ public sealed class StatusBar : View
 
         return true;
     }
+
+    internal const string NativeSelectionHint = "F2 Restore mouse · Mouse off · Select/copy text in terminal";
 
     internal string ComposeMessage (int width)
     {
@@ -780,6 +793,7 @@ public sealed class HelpDialog : Runnable
         - **C** — Scheduled update checks in Upgrades.
         - **e** — Export visible rows to CSV. **P** — Cycle the pin filter.
         - **S** — Cycle sorting. **t** — Choose a theme.
+        - **F2** — Toggle terminal text selection / Scout mouse controls.
         - **?** — Toggle Help. Use arrows or Page Up/Down to scroll it.
         - **Esc** — Cancel pending work, clear a filter, or close a dialog.
         - **q / Ctrl+Q** — Quit. Ctrl+Q also works in fields and dialogs.
@@ -787,6 +801,10 @@ public sealed class HelpDialog : Runnable
         ## Mouse
         Click a tab to switch views, click a row to inspect it, right-click for
         actions, and use the wheel to scroll the list or Details.
+        With the default ANSI driver, press F2 to let the terminal select
+        visible text. Use the terminal's copy shortcut (such as Ctrl+Shift+C,
+        not Scout's Ctrl+C quit shortcut). Press F2 again to restore mouse
+        controls. Keyboard navigation and dialogs remain available.
         """;
 }
 
