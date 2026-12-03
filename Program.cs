@@ -68,6 +68,7 @@ if (args.Length > 0 && args [0] is "--dump")
                         ? [.. args.Skip (1), "--accept-source-agreements"]
                         : ["list", "--accept-source-agreements"];
 
+    cmd = [.. await new CliBackend ().PrepareCommandAsync (cmd, CancellationToken.None)];
     Console.OutputEncoding = System.Text.Encoding.UTF8;
     Console.WriteLine ($"Invoking: winget {string.Join (' ', cmd)}");
     Console.WriteLine ($"Console.OutputEncoding: {Console.OutputEncoding.WebName}");
@@ -197,7 +198,7 @@ if (args.Length > 0 && args [0] is "--comdiag")
 
     try
     {
-        Microsoft.Management.Deployment.PackageManager pm = new ();
+        Microsoft.Management.Deployment.PackageManager pm = ComBackend.ActivateManager ();
         Console.WriteLine ($"main-thread activation OK; catalogs = {pm.GetPackageCatalogs ().Count}");
     }
     catch (Exception ex)
@@ -212,7 +213,7 @@ if (args.Length > 0 && args [0] is "--comdiag")
 
                         try
                         {
-                            Microsoft.Management.Deployment.PackageManager pm = new ();
+                            Microsoft.Management.Deployment.PackageManager pm = ComBackend.ActivateManager ();
                             Console.WriteLine ($"threadpool activation OK; catalogs = {pm.GetPackageCatalogs ().Count}");
                         }
                         catch (Exception ex)
@@ -287,8 +288,8 @@ static IBackend SelectBackend (string [] args)
             // COM server not registered / activation failed — degrade gracefully rather than crash.
             // The stderr note is immediately painted over by the TUI redraw (invisible in practice),
             // so also stash the reason for the in-app Help dialog ('?') to surface.
-            StartupDiagnostics.ComFallbackReason = $"0x{(uint) ex.HResult:X8} — {ex.Message}";
-            Console.Error.WriteLine ($"COM backend unavailable ({ex.Message}); falling back to the CLI backend.");
+            StartupDiagnostics.ComFallbackReason = ex is ComActivationException ? ex.Message : ComActivation.DescribeFailure (ex);
+            Console.Error.WriteLine ($"COM backend unavailable ({StartupDiagnostics.ComFallbackReason}); falling back to the CLI backend.");
         }
     }
 #else
