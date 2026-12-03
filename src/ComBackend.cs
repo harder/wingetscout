@@ -29,10 +29,7 @@ namespace WinGetScout;
 ///  - Composite connect is all-or-nothing: a configured-but-unhealthy source (e.g. a broken
 ///    msstore) can fail a SourceFilter.All query even when winget alone is fine. Mitigated by
 ///    the in-app source filter ('f') which lets the user narrow to a single working source.
-///  - Operations resolve a package by id alone (FindByIdAsync over SourceFilter.All takes the
-///    first exact match). If the same id existed in multiple catalogs the wrong source could be
-///    chosen. Rare in practice (winget vs msstore ids differ), and matches CliBackend's by-id
-///    behavior; carrying source identity through IBackend would be a separate change.
+///  - Exact package lookups verify returned identity and reject ambiguous/truncated results.
 ///  - Mutating COM work is serialized through a 32-waiter bounded, cancellation-aware gate.
 ///    Reads use independent PackageManager instances so a long install cannot freeze list/detail
 ///    refreshes. Every call retains its manager through the complete asynchronous operation; no
@@ -54,7 +51,16 @@ public sealed class ComBackend : IBackend, IInstalledVersionLookup
     {
         // Preserve eager activation as the backend-selection probe. Calls use a fresh manager so
         // a projected COM instance is never shared across concurrent reads or mutations.
-        _ = new PackageManager ();
+        _ = ActivateManager ();
+    }
+
+    internal static PackageManager ActivateManager ()
+    {
+#if WINGET_COM_IDENTITY
+        return ComActivation.Activate (() => new PackageManager (), ComActivation.CheckCurrentUserRegistration);
+#else
+        return ComActivation.Activate (() => new PackageManager ());
+#endif
     }
 
     private async Task<T> WithPackageManagerAsync<T> (
@@ -62,7 +68,7 @@ public sealed class ComBackend : IBackend, IInstalledVersionLookup
         Func<PackageManager, CancellationToken, Task<T>> operation)
     {
         ct.ThrowIfCancellationRequested ();
-        PackageManager pm = new ();
+        PackageManager pm = ActivateManager ();
 
         try
         {
@@ -151,7 +157,8 @@ public sealed class ComBackend : IBackend, IInstalledVersionLookup
                     || !TryExactIdentity (rawVersion, out string? version)
                     || !TryExactIdentity (installedVersion, out installedVersion)
                     || !TryExactIdentity (availableVersion, out availableVersion)
-                    || !TryExactIdentity (rawSource, out string? packageSource))
+                    || !TryExactIdentity (rawSource, out string? packageSource)
+                    || !PackageMatching.SourceMatches (source, packageSource))
                 {
                     continue;
                 }
@@ -284,7 +291,8 @@ public sealed class ComBackend : IBackend, IInstalledVersionLookup
                 if (packageId is null
                     || !TryExactIdentity (installed, out string? exactInstalled)
                     || !TryExactIdentity (availableVersion, out availableVersion)
-                    || !TryExactIdentity (rawSource, out string? packageSource))
+                    || !TryExactIdentity (rawSource, out string? packageSource)
+                    || !PackageMatching.SourceMatches (source, packageSource))
                 {
                     continue;
                 }
@@ -1332,51 +1340,29 @@ public sealed class ComBackend : IBackend, IInstalledVersionLookup
         ct.ThrowIfCancellationRequested ();
         List<PackageCatalogReference> refs = [];
 
-        if (!string.IsNullOrEmpty (source))
+        if (!string.IsNullOrWhiteSpace (source))
         {
             PackageCatalogReference? r = pm.GetPackageCatalogByName (source);
+            if (r is null || !PackageMatching.SourceMatches (source, r.Info?.Name))
+                throw new InvalidOperationException ($"The requested WinGet source '{source}' is unavailable.");
 
-            if (r is not null)
-            {
-                // Accept source agreements up front so ConnectAsync doesn't fail with
-                // SourceAgreementsNotAccepted on a fresh machine.
-                r.AcceptSourceAgreements = true;
-                refs.Add (r);
-            }
-
+            // Accept source agreements up front so ConnectAsync doesn't fail with
+            // SourceAgreementsNotAccepted on a fresh machine.
+            r.AcceptSourceAgreements = true;
+            refs.Add (r);
             return refs;
         }
 
-        // All configured sources. GetPackageCatalogs() returns the source list (excludes the
-        // implicit local "installed" catalog, which the composite adds on its own).
-        try
+        // All configured sources. An incomplete enumeration cannot establish a unique
+        // package identity; don't silently replace custom sources with built-ins.
+        IReadOnlyList<PackageCatalogReference> catalogs = pm.GetPackageCatalogs ();
+        if (catalogs.Count > BackendLimits.Catalogs)
+            throw new InvalidDataException ("Configured sources exceed the supported limit.");
+        foreach (PackageCatalogReference r in Materialize (catalogs, BackendLimits.Catalogs, ct))
         {
-            foreach (PackageCatalogReference r in Materialize (pm.GetPackageCatalogs (), BackendLimits.Catalogs, ct))
-            {
-                ct.ThrowIfCancellationRequested ();
-                r.AcceptSourceAgreements = true;
-                refs.Add (r);
-            }
-        }
-        catch (OperationCanceledException) when (ct.IsCancellationRequested)
-        {
-            throw;
-        }
-        catch
-        {
-            // GetPackageCatalogs failed (unusual); fall back to the two predefined sources so the
-            // common case still works.
-            foreach (string name in (string [])["winget", "msstore"])
-            {
-                ct.ThrowIfCancellationRequested ();
-                PackageCatalogReference? r = pm.GetPackageCatalogByName (name);
-
-                if (r is not null)
-                {
-                    r.AcceptSourceAgreements = true;
-                    refs.Add (r);
-                }
-            }
+            ct.ThrowIfCancellationRequested ();
+            r.AcceptSourceAgreements = true;
+            refs.Add (r);
         }
 
         return refs;
@@ -1439,7 +1425,10 @@ public sealed class ComBackend : IBackend, IInstalledVersionLookup
 
         if (result.Status != ConnectResultStatus.Ok || result.PackageCatalog is null)
         {
-            throw new InvalidOperationException ($"Could not connect to package catalog: {result.Status}");
+            Exception? error = result.Status == ConnectResultStatus.Ok ? null : result.ExtendedErrorCode;
+            throw new InvalidOperationException (
+                $"Could not connect to package catalog: {result.Status} (hr 0x{unchecked ((uint)(error?.HResult ?? 0)):X8})",
+                error);
         }
 
         return result.PackageCatalog;
@@ -1456,7 +1445,9 @@ public sealed class ComBackend : IBackend, IInstalledVersionLookup
                 ct),
             ct);
 
-        FindPackagesOptions opts = new () { ResultLimit = 1 };
+        // Older REST engines can return unrelated results even for explicit filters.
+        // Inspect bounded candidates instead of treating the first row as authoritative.
+        FindPackagesOptions opts = new () { ResultLimit = BackendLimits.SearchMatches };
         opts.Filters.Add (new ()
         {
             Field = PackageMatchField.Id,
@@ -1465,9 +1456,11 @@ public sealed class ComBackend : IBackend, IInstalledVersionLookup
         });
 
         FindPackagesResult result = await catalog.FindPackagesAsync (opts).AsTask (ct);
-        List<MatchResult> matches = ReadMatches (result, 1, ct);
-
-        return matches.Count > 0 ? matches [0].CatalogPackage : null;
+        List<MatchResult> matches = ReadMatches (result, BackendLimits.SearchMatches, ct);
+        MatchResult? selected = PackageMatching.FindUnique (matches, id, source,
+            result.WasLimitExceeded || result.Matches.Count > BackendLimits.SearchMatches,
+            match => match.CatalogPackage.Id, match => SourceOf (match.CatalogPackage), ct);
+        return selected?.CatalogPackage;
     }
 
     private static PackageVersionId? FindVersionId (CatalogPackage pkg, string version, CancellationToken ct)

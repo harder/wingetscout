@@ -1,5 +1,9 @@
 # Unreleased
 
+- Use English WinGet CLI labels when the installed CLI supports the output-locale
+  option; retain legacy parsing for older releases.
+- Validate exact COM lookup identity and source, reject ambiguous/truncated matches,
+  and improve current-user App Installer activation diagnostics.
 - Updated to stable Terminal.Gui 2.6.0. Press F2 to select and copy visible
   text with the terminal, then F2 again to restore Scout mouse controls.
   See the [Terminal.Gui review](../terminal-gui-update-review.md).

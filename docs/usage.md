@@ -160,6 +160,13 @@ verify/repair actions, any recorded COM fallback reason, active source filter,
 and the most recent inventory load error in this session.
 The `D` shortcut also works while a foreground workflow is in progress.
 
+On WinGet CLIs that advertise `--output-locale`, Scout requests English
+output for its commands so table and diagnostic labels are predictable.
+Older WinGet versions still use the existing locale-aware parsers. The
+option does not change your WinGet settings or the language of manifests
+and installers. COM activation errors include the original error code and
+account/installation guidance when available.
+
 Source checks query each configured source for `Microsoft.PowerToys`. The report
 distinguishes a successful query with no matches from a failed query or failed
 source discovery. These are read-only catalog checks; they do not establish that

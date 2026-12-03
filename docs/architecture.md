@@ -23,6 +23,25 @@ invokes `winget` and parses its output. `src/MockBackend.cs` supports safe UI
 iteration. COM has no pin management surface in this app, so pin operations
 use the CLI even when COM handles the other package work.
 
+`src/WingetCommandRunner.cs` probes the CLI's read-only root help once per
+backend instance for the [`--output-locale` common option](https://github.com/microsoft/winget-cli/pull/6543).
+If advertised, query, pin and operation commands request `en-US`; older
+or unrecognized CLI versions use the existing locale-aware parsers.
+The probe is bounded and cancellation-aware. It does not change WinGet
+settings, manifest/installer locale, or replay a command that failed.
+`--dump` follows the same policy unless given an explicit output locale.
+
+The older native REST engine can return rows outside requested filters.
+Scout verifies observable IDs and source names rather than trusting the first
+COM match. Exact lookups reject ambiguous or truncated results, and explicit
+catalogs must exist and match their configured name. A failed catalog discovery
+no longer substitutes only the built-in sources. Scoped CLI tables reject
+explicitly mismatched sources but retain unknown source fields (single-source
+tables can omit the column); details reject reported mismatched IDs/sources.
+Free-text searches still permit matches on tags, commands and other metadata.
+These are client-side defenses, not a replacement for the engine's REST
+pagination, Unicode matching and manifest correlation fixes.
+
 ## UI and state
 
 `src/App.cs` owns the Terminal.Gui window, package table, detail pane,
@@ -103,6 +122,20 @@ The optional `WingetComMode=Identity` build uses
 `Microsoft.Management.Deployment.winmd` to reach the in-box server.
 `packaging/build-msix.ps1` builds that package. The release and signing
 plan is in [signing and distribution](signing-and-distribution.md).
+
+Before activating the registered server, the Identity build checks for the
+App Installer head package registered for the current Windows user using
+`FindPackagesByPackageFamily`. An empty successful enumeration returns
+an actionable package-not-registered failure instead of entering the old
+native manual-activation path described in
+[WinGet #6496](https://github.com/microsoft/winget-cli/pull/6496).
+The portable in-process build does not require that registration. Both
+builds wrap managed activation failures with the original HRESULT and
+cause, including diagnostic and later per-call activation. Startup can
+fall back to CLI as before; existing operation failures are not replayed.
+The preflight addresses the known empty-registration condition, not all
+possible native process failures or registration changes between the check
+and activation. The pinned COM packages remain matched at 1.29.380.
 
 The COM projection's WinRT collections must be copied by index before
 using `foreach` or LINQ. Source agreements are accepted on each source

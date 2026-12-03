@@ -10,32 +10,42 @@ namespace WinGetScout;
 /// </summary>
 public sealed partial class CliBackend : IBackend, IInstalledVersionLookup
 {
+    private readonly WingetCommandRunner _commands;
+
+    public CliBackend () : this (new WingetCommandRunner ((args, timeout, ct) =>
+        RunDetailedWithCodeAsync (args, "winget", timeout, ct))) { }
+
+    internal CliBackend (WingetCommandRunner commands) => _commands = commands;
+
+    internal Task<IReadOnlyList<string>> PrepareCommandAsync (IReadOnlyList<string> args, CancellationToken ct)
+        => _commands.PrepareAsync (args, ct);
+
     public async Task<IReadOnlyList<Package>> SearchAsync (string query, string? source, CancellationToken ct)
     {
         string output = await RunAsync (SearchArgs (query, source), ct);
 
-        return ParseSearchTable (output);
+        return PackageMatching.FilterScopedRows (ParseSearchTable (output), source);
     }
 
     public async Task<IReadOnlyList<Package>> ListInstalledAsync (string? source, CancellationToken ct)
     {
         string output = await RunAsync (ListInstalledArgs (source), ct);
 
-        return ParseTable (output, hasAvailable: false);
+        return PackageMatching.FilterScopedRows (ParseTable (output, hasAvailable: false), source);
     }
 
     public async Task<IReadOnlyList<Package>> ListUpgradesAsync (string? source, CancellationToken ct)
     {
         string output = await RunAsync (ListUpgradesArgs (source), ct);
 
-        return ParseTable (output, hasAvailable: true);
+        return PackageMatching.FilterScopedRows (ParseTable (output, hasAvailable: true), source);
     }
 
     /// <summary>Strict inventory read for scheduled checks: failed CLI commands cannot look like an empty upgrade list.</summary>
     internal async Task<(IReadOnlyList<Package> Packages, IReadOnlyDictionary<string, PinState> Pins)> ReadUpdateCheckAsync (CancellationToken ct)
     {
-        ProcessRunner.RunResult upgrades = await RunDetailedWithCodeAsync (
-            ListUpgradesArgs (null), "winget", CommandTimeout (ListUpgradesArgs (null)), ct);
+        ProcessRunner.RunResult upgrades = await _commands.RunAsync (
+            ListUpgradesArgs (null), CommandTimeout (ListUpgradesArgs (null)), ct);
         string output = VerifiedQueryOutput (upgrades, "winget", ListUpgradesArgs (null));
 
         return (ParseTable (output, hasAvailable: true), await ListPinsAsync (ct));
@@ -55,7 +65,9 @@ public sealed partial class CliBackend : IBackend, IInstalledVersionLookup
     {
         string output = await RunAsync (ShowArgs (id, source), ct);
 
-        return ParseShow (id, output);
+        PackageDetail? detail = ParseShow (id, output);
+        return detail is not null && PackageMatching.IdEquals (id, detail.Id)
+               && PackageMatching.SourceMatches (source, detail.Source, allowUnknown: true) ? detail : null;
     }
 
     /// <summary>Correlate a selected search result with the local inventory by exact id.</summary>
@@ -78,7 +90,9 @@ public sealed partial class CliBackend : IBackend, IInstalledVersionLookup
     }
 
     internal static string? FindInstalledVersion (string id, IReadOnlyList<Package> rows) =>
-        rows.FirstOrDefault (p => p.Id.Equals (id, StringComparison.OrdinalIgnoreCase))?.Version;
+        rows.Where (p => PackageMatching.IdEquals (id, p.Id))
+            .Select (p => p.Version).Distinct (StringComparer.OrdinalIgnoreCase).Take (2).ToArray () is [string version]
+            ? version : null;
 
     // The CLI has no structured version list or applicable-installer query worth scraping, so
     // these degrade: an empty version list makes the UI fall back to a free-text version prompt,
@@ -178,8 +192,8 @@ public sealed partial class CliBackend : IBackend, IInstalledVersionLookup
         return CliResult (op, result);
     }
 
-    private static Task<ProcessRunner.RunResult> RunOperationCommandAsync (IReadOnlyList<string> args, CancellationToken ct) =>
-        RunDetailedWithCodeAsync (args, "winget", CommandTimeout (args), ct);
+    private Task<ProcessRunner.RunResult> RunOperationCommandAsync (IReadOnlyList<string> args, CancellationToken ct) =>
+        _commands.RunAsync (args, CommandTimeout (args), ct);
 
     internal static OpResult CliResult (Operation operation, int code, string output, string? message = null) =>
         CliResult (operation, new ProcessRunner.RunResult (code, output, false, false, false), message);
@@ -386,8 +400,8 @@ public sealed partial class CliBackend : IBackend, IInstalledVersionLookup
 
     public async Task<IReadOnlyDictionary<string, PinState>> ListPinsAsync (CancellationToken ct)
     {
-        ProcessRunner.RunResult result = await RunDetailedWithCodeAsync (
-            PinListArgs (), "winget", CommandTimeout (PinListArgs ()), ct);
+        ProcessRunner.RunResult result = await _commands.RunAsync (
+            PinListArgs (), CommandTimeout (PinListArgs ()), ct);
         EnsureCompleteForParsing (result, "winget", PinListArgs ());
         return ParsePinCommandResult (result);
     }
@@ -402,8 +416,8 @@ public sealed partial class CliBackend : IBackend, IInstalledVersionLookup
     {
         try
         {
-            (int code, string output) = await RunWithCodeAsync (["--version"], ct);
-            string version = code == 0 ? output.Trim ().TrimStart ('v', 'V') : string.Empty;
+            ProcessRunner.RunResult result = await _commands.RunAsync (["--version"], CommandTimeout (["--version"]), ct);
+            string version = result.Code == 0 && result.OutputComplete ? result.Output.Trim ().TrimStart ('v', 'V') : string.Empty;
 
             return string.IsNullOrEmpty (version) ? "CLI · winget" : $"CLI · winget {version}";
         }
@@ -591,8 +605,11 @@ public sealed partial class CliBackend : IBackend, IInstalledVersionLookup
         return PinState.Unpinned;
     }
 
-    private static Task<string> RunAsync (IReadOnlyList<string> args, CancellationToken ct) =>
-        RunParsedAsync (args, "winget", CommandTimeout (args), static output => output, ct);
+    private async Task<string> RunAsync (IReadOnlyList<string> args, CancellationToken ct)
+    {
+        ProcessRunner.RunResult result = await _commands.RunAsync (args, CommandTimeout (args), ct);
+        return VerifiedQueryOutput (result, "winget", args);
+    }
 
     internal static Task<T> RunParsedForTestAsync<T> (
         IReadOnlyList<string> args,

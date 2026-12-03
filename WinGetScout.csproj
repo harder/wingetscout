@@ -53,6 +53,7 @@
   -->
   <PropertyGroup Condition="'$(TargetFramework)' == 'net10.0-windows10.0.26100.0'">
     <DefineConstants>$(DefineConstants);WINGET_COM</DefineConstants>
+    <DefineConstants Condition="'$(WingetComMode)' == 'Identity'">$(DefineConstants);WINGET_COM_IDENTITY</DefineConstants>
     <!--
       The ComInterop targets reject AnyCPU and require an explicit arch when no RID is set
       (e.g. a plain `dotnet build` of this TFM, or a design-time/IDE restore). Default to x64
