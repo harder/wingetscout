@@ -305,6 +305,19 @@ public sealed class WorkflowTests
         finally { Directory.Delete (root, true); }
     }
 
+    [Theory]
+    [InlineData ("00:00", true)]
+    [InlineData ("23:59", true)]
+    [InlineData ("24:00", false)]
+    [InlineData ("9:30", false)]
+    [InlineData ("no time", false)]
+    [InlineData ("", false)]
+    public void DailyTimeParsingRetainsFixedFormatWithNet11 (string value, bool expected)
+    {
+        // Avoid forwarding noncanonical runtime-accepted data (24:00) to Task Scheduler.
+        Assert.Equal (expected, UpdateChecks.TryParseDailyTime (value, out _));
+    }
+
     [Fact]
     public void ScheduledTime_AndSourceScopedUpgradeArguments ()
     {

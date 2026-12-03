@@ -1,5 +1,63 @@
 # Transitive dependency review
 
+## December 2: .NET 11 migration rebase
+
+The .NET 11 branch is rebased on main after the Terminal.Gui 2.6.0,
+System.IO.Abstractions 23.1.0, CI action, native-selection, and WinGet CLI/COM
+compatibility changes. The old 23.0.1-only commit is superseded by main.
+Keep the matched 1.29.380 WinGet COM pair. All three lockfiles are regenerated
+for the exact 11.0.100 SDK.
+
+### Package and runtime review
+
+- The [official SDK release index](https://builds.dotnet.microsoft.com/dotnet/release-metadata/11.0/releases.json)
+  reports SDK 11.0.100/runtime 11.0.0 as the current GA releases (STS).
+  NuGet's outdated report across both application TFMs and the test TFM
+  finds only InProcCom 1.30.310 and Application Insights 3.2.0; neither
+  is a compatible migration requirement. InProcCom still lacks a matched
+  projection, and MTP 2.5.3 still requires the Application Insights 2.x API.
+- The .NET 11 shared framework supplies Logging.Abstractions, Options,
+  Configuration.Abstractions, DI abstractions, FileProviders.Abstractions,
+  Primitives and DiagnosticSource. Restore prunes those package references
+  in the .NET 11 graph. Configuration, Binder and Json remain external
+  11.0.0 packages and are retained; ILCompiler/ILLink resolve to 11.0.0
+  from the SDK. Keep the private Bcl.AsyncInterfaces 11.0.0 override for
+  xUnit's transitive dependency (its interfaces are already in the runtime).
+  xUnit 4.0.3 and MTP 2.5.3 remain current.
+- The [GA hardware compatibility change](https://learn.microsoft.com/dotnet/core/compatibility/jit/11/minimum-hardware-requirements)
+  raises the x64 JIT/AOT baseline to x86-64-v2. The final documentation
+  leaves the ARM64 minimum unchanged; updated ReadyToRun targets are not
+  minimum CPU requirements. The README now reflects the GA guidance.
+- The [GA compatibility list](https://learn.microsoft.com/dotnet/core/compatibility/11)
+  includes stricter URI parsing and invalid TimeOnly format/style arguments.
+  Scout accepts data through Uri.TryCreate and uses a constant valid
+  HH:mm format/DateTimeStyles.None. In the installed .NET 11 runtime,
+  TimeOnly.TryParseExact also accepted 24:00 as midnight; preserve the
+  Task Scheduler canonical 00:00–23:59 contract by checking round-trip
+  formatting. Tests exercise valid and invalid schedule times and IPv6
+  URL validation. Additional clipping tests compare
+  the low-allocation implementation against Terminal.Gui 2.6.0 widths.
+- Windows process startup already uses .NET 11's suspended start, separate
+  argument list, explicit handle inheritance and SafeProcessHandle methods.
+  Retain the Job Object and native POSIX group containment: the new generic
+  Process capture APIs do not establish the same bounded-output and
+  descendant-cleanup guarantees.
+- Runtime Async and AOT size tuning remain opt-in evaluation candidates.
+  The prior controlled Linux measurements showed no meaningful startup
+  improvement. Do not enable them globally without measuring Windows
+  x64/ARM64 behavior, including COM and cancellation. The runtime's
+  intrinsic dispatch and code generation improvements apply automatically.
+
+Local rebase validation: 794 managed tests and 17 Node tests passed. Locked
+restore, both managed Windows COM modes, Linux x64 Native AOT publish and
+mock smoke passed with SDK 11.0.100. Hosted Windows Native AOT and process
+containment checks validate the rebased commit separately. Native AOT mock
+startup does not exercise the Windows child-process launcher. Before release,
+run the published binary on Windows x64 and ARM64 with `--dump list` and test
+cancellation of a read-only CLI search. Check `--comdiag` and `--comsmoke` in
+the full portable build and after registering the Identity MSIX; live install
+and upgrade operations require separate validation.
+
 ## December 2 follow-up: CI SDK acquisition and WinGet COM
 
 ### Setup .NET 6.1.0
