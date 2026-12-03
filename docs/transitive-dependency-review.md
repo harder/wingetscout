@@ -51,8 +51,12 @@ for the exact 11.0.100 SDK.
 Local rebase validation: 794 managed tests and 17 Node tests passed. Locked
 restore, both managed Windows COM modes, Linux x64 Native AOT publish and
 mock smoke passed with SDK 11.0.100. Hosted Windows Native AOT and process
-containment checks validate the rebased commit separately; live portable and
-registered-MSIX activation remain a separate Windows test.
+containment checks validate the rebased commit separately. Native AOT mock
+startup does not exercise the Windows child-process launcher. Before release,
+run the published binary on Windows x64 and ARM64 with `--dump list` and test
+cancellation of a read-only CLI search. Check `--comdiag` and `--comsmoke` in
+the full portable build and after registering the Identity MSIX; live install
+and upgrade operations require separate validation.
 
 ## December 2 follow-up: CI SDK acquisition and WinGet COM
 

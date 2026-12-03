@@ -987,17 +987,23 @@ internal static class ProcessRunner
             }
             catch
             {
-                // If assignment failed, the suspended child was never part of the job.
-                if (process is not null)
+                try
                 {
-                    try { process.SafeHandle.Kill (); }
-                    catch (Win32Exception) { }
-                    finally { process.Dispose (); }
+                    // If assignment failed, the suspended child was never part of the job.
+                    if (process is not null)
+                    {
+                        try { process.SafeHandle.Kill (); }
+                        catch (Exception ex) when (ex is Win32Exception or InvalidOperationException) { }
+                    }
+                }
+                finally
+                {
+                    job.Dispose ();
+                    process?.Dispose ();
+                    if (stdout is not null) TryDisposeReader (stdout);
+                    if (stderr is not null) TryDisposeReader (stderr);
                 }
 
-                job.Dispose ();
-                stdout?.Dispose ();
-                stderr?.Dispose ();
                 throw;
             }
         }

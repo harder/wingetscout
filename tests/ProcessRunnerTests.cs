@@ -33,6 +33,7 @@ public sealed class ProcessRunnerTests : IDisposable
     [Theory]
     [InlineData ("spaces ; $(not-a-command) & 'quotes' \"double\"")]
     [InlineData ("C:\\Program Files\\Thing\\")]
+    [InlineData ("a\\\\\"b")]
     [InlineData ("")]
     public async Task RunWithCodeAsync_PreservesArgumentBoundariesWithoutShellExpansion (string payload)
     {
