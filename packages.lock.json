@@ -474,9 +474,9 @@
       },
       "Microsoft.WindowsPackageManager.InProcCom": {
         "type": "Direct",
-        "requested": "[1.29.380, )",
-        "resolved": "1.29.380",
-        "contentHash": "SNmWtGjAPcAPLq+GM4GtGUZtkwsybptnSF2vinrjryfZhps5X6N2dmRgZrp2DkDBo9cnaUnTAAAy19WJWBeZZg=="
+        "requested": "[1.30.310, )",
+        "resolved": "1.30.310",
+        "contentHash": "SkJNTDRgT8NVSDMMi1Ur/Oz8Wn2eBDIjpogzISzZuXt3vxmq+y7Vn8Bm+E3cONwybUZbWCBI4hrNE8tFDVU6RQ=="
       },
       "System.IO.Abstractions": {
         "type": "Direct",
@@ -655,9 +655,9 @@
       },
       "Microsoft.WindowsPackageManager.InProcCom": {
         "type": "Direct",
-        "requested": "[1.29.380, )",
-        "resolved": "1.29.380",
-        "contentHash": "SNmWtGjAPcAPLq+GM4GtGUZtkwsybptnSF2vinrjryfZhps5X6N2dmRgZrp2DkDBo9cnaUnTAAAy19WJWBeZZg=="
+        "requested": "[1.30.310, )",
+        "resolved": "1.30.310",
+        "contentHash": "SkJNTDRgT8NVSDMMi1Ur/Oz8Wn2eBDIjpogzISzZuXt3vxmq+y7Vn8Bm+E3cONwybUZbWCBI4hrNE8tFDVU6RQ=="
       },
       "Onigwrap": {
         "type": "Transitive",
@@ -687,9 +687,9 @@
       },
       "Microsoft.WindowsPackageManager.InProcCom": {
         "type": "Direct",
-        "requested": "[1.29.380, )",
-        "resolved": "1.29.380",
-        "contentHash": "SNmWtGjAPcAPLq+GM4GtGUZtkwsybptnSF2vinrjryfZhps5X6N2dmRgZrp2DkDBo9cnaUnTAAAy19WJWBeZZg=="
+        "requested": "[1.30.310, )",
+        "resolved": "1.30.310",
+        "contentHash": "SkJNTDRgT8NVSDMMi1Ur/Oz8Wn2eBDIjpogzISzZuXt3vxmq+y7Vn8Bm+E3cONwybUZbWCBI4hrNE8tFDVU6RQ=="
       },
       "Onigwrap": {
         "type": "Transitive",
@@ -719,9 +719,9 @@
       },
       "Microsoft.WindowsPackageManager.InProcCom": {
         "type": "Direct",
-        "requested": "[1.29.380, )",
-        "resolved": "1.29.380",
-        "contentHash": "SNmWtGjAPcAPLq+GM4GtGUZtkwsybptnSF2vinrjryfZhps5X6N2dmRgZrp2DkDBo9cnaUnTAAAy19WJWBeZZg=="
+        "requested": "[1.30.310, )",
+        "resolved": "1.30.310",
+        "contentHash": "SkJNTDRgT8NVSDMMi1Ur/Oz8Wn2eBDIjpogzISzZuXt3vxmq+y7Vn8Bm+E3cONwybUZbWCBI4hrNE8tFDVU6RQ=="
       },
       "Onigwrap": {
         "type": "Transitive",
@@ -751,9 +751,9 @@
       },
       "Microsoft.WindowsPackageManager.InProcCom": {
         "type": "Direct",
-        "requested": "[1.29.380, )",
-        "resolved": "1.29.380",
-        "contentHash": "SNmWtGjAPcAPLq+GM4GtGUZtkwsybptnSF2vinrjryfZhps5X6N2dmRgZrp2DkDBo9cnaUnTAAAy19WJWBeZZg=="
+        "requested": "[1.30.310, )",
+        "resolved": "1.30.310",
+        "contentHash": "SkJNTDRgT8NVSDMMi1Ur/Oz8Wn2eBDIjpogzISzZuXt3vxmq+y7Vn8Bm+E3cONwybUZbWCBI4hrNE8tFDVU6RQ=="
       },
       "Onigwrap": {
         "type": "Transitive",
@@ -783,9 +783,9 @@
       },
       "Microsoft.WindowsPackageManager.InProcCom": {
         "type": "Direct",
-        "requested": "[1.29.380, )",
-        "resolved": "1.29.380",
-        "contentHash": "SNmWtGjAPcAPLq+GM4GtGUZtkwsybptnSF2vinrjryfZhps5X6N2dmRgZrp2DkDBo9cnaUnTAAAy19WJWBeZZg=="
+        "requested": "[1.30.310, )",
+        "resolved": "1.30.310",
+        "contentHash": "SkJNTDRgT8NVSDMMi1Ur/Oz8Wn2eBDIjpogzISzZuXt3vxmq+y7Vn8Bm+E3cONwybUZbWCBI4hrNE8tFDVU6RQ=="
       },
       "Onigwrap": {
         "type": "Transitive",
@@ -815,9 +815,9 @@
       },
       "Microsoft.WindowsPackageManager.InProcCom": {
         "type": "Direct",
-        "requested": "[1.29.380, )",
-        "resolved": "1.29.380",
-        "contentHash": "SNmWtGjAPcAPLq+GM4GtGUZtkwsybptnSF2vinrjryfZhps5X6N2dmRgZrp2DkDBo9cnaUnTAAAy19WJWBeZZg=="
+        "requested": "[1.30.310, )",
+        "resolved": "1.30.310",
+        "contentHash": "SkJNTDRgT8NVSDMMi1Ur/Oz8Wn2eBDIjpogzISzZuXt3vxmq+y7Vn8Bm+E3cONwybUZbWCBI4hrNE8tFDVU6RQ=="
       },
       "Onigwrap": {
         "type": "Transitive",
