@@ -39,7 +39,7 @@ After that package is accepted, `winget install -e --id Harder.WinGetScout` will
    .\wingetscout.exe
    ```
 
-Scout requires Windows 10 or 11 and [WinGet](https://learn.microsoft.com/windows/package-manager/winget/) (included with current App Installer). Check that WinGet is available with `winget --version`; if the command is missing, install or update App Installer. The native builds require an x64 CPU with x86-64-v2 support or an ARM64 CPU with LSE support. Windows Terminal is recommended for the best display. If you enable scheduled update checks, leave the extracted folder at the same path so the scheduled task can find the executable.
+Scout requires Windows 10 or 11 and [WinGet](https://learn.microsoft.com/windows/package-manager/winget/) (included with current App Installer). Check that WinGet is available with `winget --version`; if the command is missing, install or update App Installer. The native x64 builds require an x86-64-v2 CPU (.NET 11 raises the x64 baseline); the ARM64 minimum is unchanged ([hardware requirements](https://learn.microsoft.com/dotnet/core/compatibility/jit/11/minimum-hardware-requirements)). Windows Terminal is recommended for the best display. If you enable scheduled update checks, leave the extracted folder at the same path so the scheduled task can find the executable.
 
 ### Other downloads
 

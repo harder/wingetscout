@@ -6,8 +6,17 @@ namespace WinGetScout;
 
 public static class UpdateChecks
 {
-    public static bool TryParseDailyTime (string value, out TimeOnly time) =>
-        TimeOnly.TryParseExact (value, "HH:mm", CultureInfo.InvariantCulture, DateTimeStyles.None, out time);
+    public static bool TryParseDailyTime (string value, out TimeOnly time)
+    {
+        // Task Scheduler expects a canonical 00:00–23:59 value. .NET 11 also
+        // accepts 24:00 as midnight, but passing the original string is invalid.
+        if (TimeOnly.TryParseExact (value, "HH:mm", CultureInfo.InvariantCulture, DateTimeStyles.None, out time)
+            && value.Equals (time.ToString ("HH:mm", CultureInfo.InvariantCulture), StringComparison.Ordinal))
+            return true;
+
+        time = default;
+        return false;
+    }
 
     public static async Task<UpdateCheckSnapshot> CheckAsync (IBackend backend, WorkflowStore store, CancellationToken ct)
     {
