@@ -3,6 +3,9 @@
 Start with the [README](../README.md) for installation and a quick tour, or
 [CONTRIBUTING](../CONTRIBUTING.md) to build and test a change.
 
+Install Scout with `winget install Harder.WinGetScout`.
+See the [installation guide](../README.md#install) for setup and updates.
+
 These guides describe [v1.1.2](https://github.com/harder/wingetscout/releases/tag/v1.1.2).
 See the [1.1.2 release notes](releases/1.1.2.md) for the changes since v1.1.1.
 

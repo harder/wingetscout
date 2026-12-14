@@ -1,6 +1,8 @@
 # Using Scout for WinGet
 
-For installation and a quick start, see the [README](../README.md#install).
+Install Scout from WinGet with `winget install Harder.WinGetScout`.
+Open a new terminal and run `wingetscout`. See the [installation guide](../README.md#install)
+for prerequisites and manual downloads.
 Press `?` in Scout for the current in-app shortcut reference. This guide
 explains the main workflows and where their results are stored.
 
@@ -195,8 +197,8 @@ mock mode before reading or writing real-session settings or check results.
 
 ## Which backend is running?
 
-The header shows **COM**, **CLI**, or **Mock**. The complete portable ZIP
-tries COM on Windows and falls back to CLI if it cannot activate. The
+The header shows **COM**, **CLI**, or **Mock**. The WinGet package and the complete portable ZIP
+try COM on Windows and fall back to CLI if COM cannot activate. The
 standalone EXE uses CLI because it lacks the companion COM files. Both
 support core package operations; COM can add richer details, version
 lists, installer previews, live progress, and supported verify or repair
