@@ -112,6 +112,7 @@
       we only want its native runtime assets copied next to the exe. app.manifest routes activation here.
     -->
     <PackageReference Include="Microsoft.WindowsPackageManager.InProcCom" Version="1.29.380" ExcludeAssets="compile" NoWarn="NU1701" />
+    <PackageReference Include="System.Text.Json" Version="11.0.1" />
   </ItemGroup>
 
   <ItemGroup Condition="'$(WingetComMode)' == 'Identity' and '$(TargetFramework)' == 'net10.0-windows10.0.26100.0'">
