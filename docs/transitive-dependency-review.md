@@ -1,5 +1,49 @@
 # Transitive dependency review
 
+## December 14 servicing and upstream review
+
+The .NET 10 branch uses SDK 10.0.405 and runtime 10.0.16. Update the five
+Microsoft.Extensions references, System.Text.Json, and the private test
+Microsoft.Bcl.AsyncInterfaces reference to 11.0.1. Update
+System.IO.Abstractions to 23.1.1 and xUnit to 4.0.4. The JSON reference applies
+to the cross-platform and Windows targets in both COM modes. Regenerate
+the portable, Identity, and test lockfiles together so SDK and package
+servicing are included in published binaries and locked restores.
+MTP stays on 2.5.3 with its Application Insights 2.x compatibility bound.
+See the [.NET 10 servicing notes](https://github.com/dotnet/core/blob/main/release-notes/10.0/10.0.16/10.0.16.md)
+and [xUnit release notes](https://xunit.net/releases/v3/4.0.4).
+
+The .NET 11 branch uses SDK 11.0.101 and runtime 11.0.1. Its shared
+framework supplies the patched System.Text.Json, logging, and options
+assemblies. Configuration, Binder, and Json stay explicit at 11.0.1.
+Filesystem and test packages use the same versions as .NET 10.
+See the [.NET 11 servicing notes](https://github.com/dotnet/core/blob/main/release-notes/11.0/11.0.1/11.0.1.md).
+
+- **WinGet 1.30.320.** Scout already negotiates English CLI output on
+  supported WinGet builds. Redirected calls retain the ambiguity error
+  even with experimental interactive selection enabled. Source priority
+  is a WinGet setting, and Scout keeps explicit sources when the user
+  chooses one. Scout reviews and runs batch items individually, so the
+  new multi-package `--ignore-unavailable` flag is unnecessary.
+  The release also fixes REST matching and portable install and alias
+  handling. These fixes are available through the installed 1.30.320 CLI.
+  Contract 30 adds installer release dates and dependency-only installs.
+  Retain the bundled 1.29.380 pair until a matching stable ComInterop
+  projection is published. See the [release notes](https://github.com/microsoft/winget-cli/releases/tag/v1.30.320)
+  and [contract IDL](https://github.com/microsoft/winget-cli/blob/v1.30.320/src/Microsoft.Management.Deployment/PackageManager.idl).
+- **Terminal.Gui.** Keep the current stable 2.6.0 pin. The
+  [2.6.1-develop.35 source comparison](https://github.com/tui-cs/Terminal.Gui/compare/5cc059119ba9d2c8d8d8db3bb2f7980d7cea6118...4dffc1a44b1bb26c646943695541429b9c196dc5)
+  includes wide-grapheme mouse selection in TextField, invariant shifted
+  key mapping, and ListView layout changes. The input fixes apply to
+  Scout through Terminal.Gui when released. Scout's existing summary
+  rows fit on one line and need no new ListView layout API.
+  The preview passed all 776 .NET 10 tests and the mock startup smoke
+  in an isolated checkout.
+- **Filesystem abstractions.** The
+  [23.1.1 patch](https://github.com/TestableIO/System.IO.Abstractions/releases/tag/v23.1.1)
+  adjusts test-provider behavior such as file sharing and filename handling.
+  Scout uses the runtime wrappers, so there is no call-site change.
+
 ## December 2: .NET 11 migration rebase
 
 The .NET 11 branch is rebased on main after the Terminal.Gui 2.6.0,

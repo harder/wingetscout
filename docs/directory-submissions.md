@@ -1,11 +1,8 @@
 # Other places to list Scout for WinGet
 
-This page contains the submission copy and steps for Scout for WinGet 1.1.0. Use the current release and update any version-specific links before a later submission. The WinGet community package PR has been submitted, but the package is not available from the community source until that PR is merged and indexed.
-
-The [1.1.0 release notes](releases/1.1.0.md) cover selection-aware batches,
-per-package progress, reviewed retries, contextual actions, backend/source
-diagnostics, and report exports. The website captures show the 1.1.0 UI with sample
-packages; both demo plans are cancelled without executing packages.
+Use the [current release](releases/1.1.2.md) and the existing website previews.
+The [WinGet community package](https://github.com/microsoft/winget-pkgs/pull/451328) is registered as `Harder.WinGetScout`.
+Confirm the current catalog version before submitting version-specific copy.
 
 Package-manager distribution targets WinGet only. The directories below are for
 project discovery and promotion.
@@ -28,7 +25,7 @@ Suggested PR body:
 
 ## 2. Terminal Trove
 
-Use [Terminal Trove's submission form](https://terminaltrove.com/submit/). It prefers cross-platform tools but does not require them; state clearly that Scout runs on Windows. The form requires a PNG preview and install instructions that refer to an existing package repository. **Wait for the WinGet PR to be merged and for `winget install -e --id Harder.WinGetScout` to work from the community source**, then use the fields below. Check its full list first to avoid a duplicate. The normal submission queue is free.
+Use [Terminal Trove's submission form](https://terminaltrove.com/submit/). It prefers cross-platform tools but does not require them; state clearly that Scout runs on Windows. The form requires a PNG preview and install instructions that refer to an existing package repository. Check its full list first to avoid a duplicate. The normal submission queue is free.
 
 | Field | Copy or select |
 | --- | --- |
@@ -42,7 +39,7 @@ Use [Terminal Trove's submission form](https://terminaltrove.com/submit/). It pr
 | Preview PNG | https://wingetscout.com/media/scout-sage-search.png |
 | Preview GIF | https://wingetscout.com/media/scout-search-demo.gif |
 | Categories | `tui`, `cli`, `package-managers`, `windows`, `system-tools` |
-| Install | Windows / WinGet: `winget install -e --id Harder.WinGetScout` (after published) |
+| Install | Windows / WinGet: `winget install Harder.WinGetScout` |
 | Author | Yes; supply your own contact email in the form |
 
 **Description (100–400 characters):**
