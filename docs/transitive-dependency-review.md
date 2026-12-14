@@ -38,7 +38,14 @@ See the [.NET 11 servicing notes](https://github.com/dotnet/core/blob/main/relea
   Scout through Terminal.Gui when released. Scout's existing summary
   rows fit on one line and need no new ListView layout API.
   The preview passed all 776 .NET 10 tests and the mock startup smoke
-  in an isolated checkout.
+  in an isolated checkout. A separate .NET 11 trial passed all 796 tests
+  and mock startup as well.
+- **TextMateSharp.** The 3.0.1 core and grammar pair passed a .NET 10
+  scratch build, tests, and Linux Native AOT mock startup. It replaces
+  native Onigwrap with the managed GregsEx engine. Keep Terminal.Gui's
+  declared 2.0.5 pair until upstream adopts the new engine or syntax
+  highlighting itself is validated on Windows. See the
+  [upstream engine overview](https://github.com/danipen/TextMateSharp#textmatesharp).
 - **Filesystem abstractions.** The
   [23.1.1 patch](https://github.com/TestableIO/System.IO.Abstractions/releases/tag/v23.1.1)
   adjusts test-provider behavior such as file sharing and filename handling.
