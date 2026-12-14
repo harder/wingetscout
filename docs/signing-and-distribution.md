@@ -2,10 +2,18 @@
 
 ## Current release plan
 
-Package-manager distribution targets WinGet only. GitHub Releases hosts the
-portable assets used by the WinGet manifests and direct downloads.
+WinGet is the preferred way to install Scout. The [community package](https://github.com/microsoft/winget-pkgs/pull/451328)
+first shipped at version 1.1.2.
 
-The first WinGet community package uses the complete **portable ZIP**. The release workflow publishes x64 and ARM64 ZIPs, SHA-256 checksums, and build attestations. It generates the WinGet manifests from the ZIPs downloaded back from the published GitHub Release. The ZIPs and executables are currently **unsigned**.
+```powershell
+winget install --exact --id Harder.WinGetScout --source winget
+```
+
+WinGet uses the complete portable ZIP for x64 or ARM64. GitHub Releases hosts
+these ZIPs, standalone executables, SHA-256 checksums, and build attestations
+for direct download. The release workflow generates WinGet manifests from the
+ZIPs it downloads back from the published release. The ZIPs and executables
+are currently unsigned.
 
 WinGet verifies the ZIP against `InstallerSha256`, extracts it into a managed portable package directory, and makes the `wingetscout` command available on `PATH`. That provides installation, upgrade, and uninstall behavior; **WinGet does not sign the executable or grant it a trusted publisher identity**. A first run may still encounter Windows reputation warnings. A published GitHub checksum or attestation proves different things from a Windows code signature.
 
@@ -46,11 +54,10 @@ community package ID may not yet resolve. See Microsoft's
 
 Keep the package ID `Harder.WinGetScout`. Each WinGet PR contains only one
 version's three YAML files under `manifests/h/Harder/WinGetScout/<version>/`.
-If the initial package PR is still open, the recommended approach for shipping
-the newest build first is to update that PR's branch with the new manifest set,
-remove the previously proposed version's files, and update its title and test
-notes. Validation must run again. If the earlier version has already merged,
-submit the new version in a separate PR and retain the accepted version's files.
+Submit each new version in a separate PR and keep the accepted versions' files.
+The WinGet catalog can lag GitHub Releases while a new manifest is reviewed
+and indexed. After publication, refresh the source and verify the version with
+`winget show --exact --id Harder.WinGetScout --source winget`.
 
 ## Get a publicly trusted signature for MSIX
 

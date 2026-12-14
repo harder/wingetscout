@@ -19,11 +19,21 @@ These captures use Scout's safe `--mock` mode and show sample packages.
 
 ## Install
 
-**Recommended: download the portable ZIP** from [GitHub Releases](https://github.com/harder/wingetscout/releases). It includes `wingetscout.exe` and the companion files needed for the full WinGet COM experience. No .NET runtime or installer is required.
+**Install Scout for WinGet** from the [WinGet community repository](https://github.com/microsoft/winget-pkgs/pull/451328). Run this in PowerShell or Windows Terminal:
 
-A WinGet community package has been submitted as `Harder.WinGetScout`. Use the release ZIP until the [community submission](https://github.com/microsoft/winget-pkgs/pull/451328) is accepted.
+```powershell
+winget install --exact --id Harder.WinGetScout --source winget
+```
 
-After that package is accepted, `winget install -e --id Harder.WinGetScout` will install the ZIP into WinGet's managed portable directory and add `wingetscout` to your user `PATH`. Open a **new terminal** to use the command from any folder. The WinGet manifest already requests this behavior; it does not require a separate installer or manual PATH editing. WinGet verifies the downloaded ZIP hash, but it does not sign the executable. See [signing and distribution](https://github.com/harder/wingetscout/blob/main/docs/signing-and-distribution.md).
+Open a **new terminal** and run `wingetscout`. WinGet selects the x64 or ARM64 build, keeps the COM companion files together, and adds the command to your user `PATH`. No separate .NET runtime is required.
+
+To update Scout, run `winget upgrade --exact --id Harder.WinGetScout --source winget`. If WinGet cannot find the package, run `winget source update --name winget` and retry.
+
+Scout requires Windows 10 or 11 and [WinGet](https://learn.microsoft.com/windows/package-manager/winget/), included with current App Installer. Run `winget --version` to check your setup. If the command is missing, install or update App Installer. Windows Terminal is recommended for the best display.
+
+### Manual downloads
+
+The [portable ZIP](https://github.com/harder/wingetscout/releases/latest) includes the WinGet COM companion files.
 
 1. Choose the ZIP for your Windows PC:
 
@@ -39,9 +49,7 @@ After that package is accepted, `winget install -e --id Harder.WinGetScout` will
    .\wingetscout.exe
    ```
 
-Scout requires Windows 10 or 11 and [WinGet](https://learn.microsoft.com/windows/package-manager/winget/) (included with current App Installer). Check that WinGet is available with `winget --version`; if the command is missing, install or update App Installer. Windows Terminal is recommended for the best display. If you enable scheduled update checks, leave the extracted folder at the same path so the scheduled task can find the executable.
-
-### Other downloads
+If you enable scheduled update checks with a manually extracted copy, keep the folder at the same path so the task can find Scout.
 
 - **Single executable:** `wingetscout-x64.exe` or `wingetscout-arm64.exe` is the smallest portable option. It runs through the `winget` CLI because the COM companion files are not included. Run the downloaded filename directly, for example `.\wingetscout-x64.exe`.
 - **MSIX:** This is not a release download yet. See the [signing plan](https://github.com/harder/wingetscout/blob/main/docs/signing-and-distribution.md) for the work needed before a signed package can be offered.
@@ -99,7 +107,7 @@ Scout stores package sets, recent run results, check results, and schedule setti
 
 ## Backends and capabilities
 
-The portable ZIP uses the structured **WinGet COM API** by default. If COM cannot activate, Scout falls back to the `winget` CLI and reports the active backend in its header. The standalone `.exe` download uses the CLI backend because it does not include the COM files. Pin operations use the CLI in either case.
+The WinGet package and the complete portable ZIP use the structured **WinGet COM API** by default. If COM cannot activate, Scout falls back to the `winget` CLI and reports the active backend in its header. The standalone `.exe` download uses the CLI backend because it does not include the COM files. Pin operations use the CLI in either case.
 
 COM enables richer package details, installer previews and version lists, live progress, and supported verify or repair operations. Search, install, upgrade, uninstall, pinning, saved sets, run history, and scheduled checks remain available through the CLI backend; some detail fields and actions depend on what that backend exposes.
 

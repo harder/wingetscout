@@ -38,9 +38,8 @@ checking the review and cancellation steps. Use `-EvidenceDirectory` to choose
 a different evidence folder. Review representative GIF frames as well as each PNG.
 
 Keep the homepage's new-release section, documentation, README shortcuts, and
-[release notes](releases/1.1.2.md) aligned. Until a new release is published,
-download buttons must still target the latest published
-assets and main-only features must be labelled. The documentation sidebar and
+[release notes](releases/1.1.2.md) aligned. Feature the WinGet install command on the homepage and installation guide.
+Keep manual download links on published assets and label main-only features. The documentation sidebar and
 section IDs are checked by the site build; check both pages at desktop and narrow
 mobile widths after changing their contents.
 

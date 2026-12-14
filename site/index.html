@@ -21,7 +21,7 @@
   <header class="site-header wrap">
     <a class="brand" href="./" aria-label="Scout for WinGet home"><img src="media/scout-dog.svg" width="75" height="51" alt="" aria-hidden="true"><span class="brand-copy"><strong>Scout for WinGet</strong><small>WinGet Scout</small></span></a>
     <nav aria-label="Main navigation"><a href="#features">Features</a><a href="#why-scout">Why Scout</a><a href="#themes">Themes</a><a href="docs.html">Documentation</a></nav>
-    <a class="header-download" href="https://github.com/harder/wingetscout/releases/latest">Download <span aria-hidden="true">↗</span></a>
+    <a class="header-download" href="#install">Install with WinGet</a>
   </header>
 
   <main id="main">
@@ -30,8 +30,9 @@
         <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true">✳</span> WINGET SCOUT · WINDOWS 10 &amp; 11</p>
         <h1 id="hero-title">Find the package.<br><span>Know before you install.</span></h1>
         <p class="lead">Scout for WinGet puts search results, package details, installed apps, and available upgrades in one terminal workspace. Fewer commands to remember. More room to decide what happens next.</p>
-        <div class="hero-actions"><a class="button button-primary" href="https://github.com/harder/wingetscout/releases/latest">Download for Windows <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="docs.html#install">Get started</a></div>
-        <p class="hero-note">Free and open source · Portable ZIP · x64 and arm64</p>
+        <pre class="install-command" aria-label="Install Scout with WinGet"><code>winget install --exact --id Harder.WinGetScout --source winget</code></pre>
+        <div class="hero-actions"><a class="button button-primary" href="#install">Install with WinGet</a><a class="button button-secondary" href="docs.html#manual-install">Manual downloads</a></div>
+        <p class="hero-note">Free and open source · Windows x64 and ARM64</p>
         <p class="hero-note"><a href="https://github.com/harder/wingetscout/releases/tag/v1.1.2">Latest release: 1.1.2</a> · <a href="#new">New in 1.1.2: dialog fixes and updated libraries</a></p>
       </div>
       <div class="hero-stage">
@@ -64,7 +65,7 @@
         <article class="feature-card"><span class="feature-icon" aria-hidden="true">✓</span><span class="feature-number">DIALOG LISTS</span><h3>Keep selection in view</h3><p>Updated list handling keeps selection and scrolling valid when rows change. Resized plan and result summaries keep the highlighted package visible.</p><div class="feature-links"><a href="docs.html#first-run">Daily controls →</a></div></article>
         <article class="feature-card"><span class="feature-icon" aria-hidden="true">▤</span><span class="feature-number">TEXT RENDERING</span><h3>Refresh the parser</h3><p>Updated text libraries fix whitespace, escaping, and link parsing. Compact Details links retain their complete destinations and rendering coverage.</p><div class="feature-links"><a href="https://github.com/harder/wingetscout/blob/main/docs/releases/1.1.2.md">Release details →</a></div></article>
         <article class="feature-card"><span class="feature-icon" aria-hidden="true">↗</span><span class="feature-number">COMPATIBILITY</span><h3>Keep the same controls</h3><p>Use the familiar keyboard shortcuts and review each package plan before approval. Compatibility checks cover nested dialogs, resizing, and local approval hotkeys.</p><div class="feature-links"><a href="docs.html#shortcuts">Keyboard shortcuts →</a></div></article>
-        <article class="feature-card"><span class="feature-icon" aria-hidden="true">◇</span><span class="feature-number">MAINTENANCE</span><h3>Update the foundations</h3><p>Runtime and file-system libraries are refreshed, with Windows x64 and ARM64 build checks. Choose the complete portable ZIP for COM support.</p><div class="feature-links"><a href="docs.html#install">Choose a download →</a></div></article>
+        <article class="feature-card"><span class="feature-icon" aria-hidden="true">◇</span><span class="feature-number">MAINTENANCE</span><h3>Update the foundations</h3><p>Runtime and file-system libraries are refreshed, with Windows x64 and ARM64 build checks. The WinGet package includes the COM companion files.</p><div class="feature-links"><a href="docs.html#install">Choose a download →</a></div></article>
       </div>
     </section>
 
@@ -86,7 +87,19 @@
       <p class="capture-note">Screenshots and GIFs show the 1.1.1 UI, captured with <a href="https://github.com/tui-cs/tuirec">tuirec</a> in <code>--mock</code> mode. Package metadata comes from a frozen catalog snapshot; both demo plans are cancelled without execution.</p>
     </section>
 
-    <section class="install-section" id="install" aria-labelledby="install-title"><div class="wrap install-panel"><div><p class="section-kicker">READY WHEN YOU ARE</p><h2 id="install-title">Unzip. Open. Scout.</h2><p>Download the portable ZIP for your PC, extract the complete folder, and run <code>wingetscout.exe</code>. No .NET runtime or installer is required.</p><div class="hero-actions"><a class="button button-primary" href="https://github.com/harder/wingetscout/releases/latest">Get the latest release <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="docs.html#install">Installation steps</a></div><p class="install-footnote">The <a href="https://github.com/microsoft/winget-pkgs/pull/451328">WinGet community package has been submitted</a>. Its <code>winget install</code> command will be available after the submission is accepted and indexed.</p></div><div class="install-steps"><div><b>01</b><span><strong>Choose your ZIP</strong><small>Windows x64 or arm64</small></span></div><div><b>02</b><span><strong>Keep the folder together</strong><small>Companion files enable the COM backend</small></span></div><div><b>03</b><span><strong>Launch Scout</strong><small>Open it from Windows Terminal or PowerShell</small></span></div></div></div></section>
+    <section class="install-section" id="install" aria-labelledby="install-title">
+      <div class="wrap install-panel"><div>
+        <h2 id="install-title">Install Scout with WinGet</h2>
+        <p>Run this in PowerShell or Windows Terminal:</p>
+        <pre class="install-command"><code>winget install --exact --id Harder.WinGetScout --source winget</code></pre>
+        <p>Open a new terminal and run <code>wingetscout</code>. WinGet selects the build for your PC and installs the COM companion files with it.</p>
+        <div class="hero-actions"><a class="button button-primary" href="docs.html#install">Installation help</a><a class="button button-secondary" href="docs.html#manual-install">Manual downloads</a></div>
+      </div><div class="install-steps">
+        <div><b>01</b><span><strong>Run the install command</strong><small>Requires WinGet from Microsoft App Installer</small></span></div>
+        <div><b>02</b><span><strong>Open a new terminal</strong><small>WinGet adds the command to your user PATH</small></span></div>
+        <div><b>03</b><span><strong>Launch Scout</strong><small>Run <code>wingetscout</code> from any folder</small></span></div>
+      </div></div>
+    </section>
 
     <section class="maker-section" id="maker" aria-labelledby="maker-title">
       <div class="wrap maker-layout">
