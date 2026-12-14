@@ -39,7 +39,7 @@ Use [Terminal Trove's submission form](https://terminaltrove.com/submit/). It pr
 | Preview PNG | https://wingetscout.com/media/scout-sage-search.png |
 | Preview GIF | https://wingetscout.com/media/scout-search-demo.gif |
 | Categories | `tui`, `cli`, `package-managers`, `windows`, `system-tools` |
-| Install | Windows / WinGet: `winget install --exact --id Harder.WinGetScout --source winget` |
+| Install | Windows / WinGet: `winget install Harder.WinGetScout` |
 | Author | Yes; supply your own contact email in the form |
 
 **Description (100–400 characters):**

@@ -6,7 +6,7 @@ WinGet is the preferred way to install Scout. The [community package](https://gi
 first shipped at version 1.1.2.
 
 ```powershell
-winget install --exact --id Harder.WinGetScout --source winget
+winget install Harder.WinGetScout
 ```
 
 WinGet uses the complete portable ZIP for x64 or ARM64. GitHub Releases hosts

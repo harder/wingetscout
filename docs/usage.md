@@ -1,6 +1,6 @@
 # Using Scout for WinGet
 
-Install Scout from WinGet with `winget install --exact --id Harder.WinGetScout --source winget`.
+Install Scout from WinGet with `winget install Harder.WinGetScout`.
 Open a new terminal and run `wingetscout`. See the [installation guide](../README.md#install)
 for prerequisites and manual downloads.
 Press `?` in Scout for the current in-app shortcut reference. This guide

@@ -10,24 +10,17 @@
 
 [Guides](https://github.com/harder/wingetscout/blob/main/docs/index.md) · [Usage](https://github.com/harder/wingetscout/blob/main/docs/usage.md) · [Architecture](https://github.com/harder/wingetscout/blob/main/docs/architecture.md)
 
-**New in [v1.1.2](https://github.com/harder/wingetscout/releases/tag/v1.1.2):** Dialog selection and scrolling fixes, refreshed text parsing, and updated runtime libraries. See the [release notes](https://github.com/harder/wingetscout/blob/main/docs/releases/1.1.2.md) for full details and release history.
-
-![Scout search results and package details in the Sage theme, using sample data](site/media/scout-sage-search.png)
-
-[Watch search in action](site/media/scout-search-demo.gif) · [Watch the upgrades view](site/media/scout-upgrades-demo.gif) · [See all four themes](https://wingetscout.com/#themes). 
-These captures use Scout's safe `--mock` mode and show sample packages.
-
 ## Install
 
 **Install Scout for WinGet** from the [WinGet community repository](https://github.com/microsoft/winget-pkgs/pull/451328). Run this in PowerShell or Windows Terminal:
 
 ```powershell
-winget install --exact --id Harder.WinGetScout --source winget
+winget install Harder.WinGetScout
 ```
 
 Open a **new terminal** and run `wingetscout`. WinGet selects the x64 or ARM64 build, keeps the COM companion files together, and adds the command to your user `PATH`. No separate .NET runtime is required.
 
-To update Scout, run `winget upgrade --exact --id Harder.WinGetScout --source winget`. If WinGet cannot find the package, run `winget source update --name winget` and retry.
+To update Scout, run `winget upgrade Harder.WinGetScout`. If WinGet cannot find the package, run `winget source update --name winget` and retry.
 
 Scout requires Windows 10 or 11 and [WinGet](https://learn.microsoft.com/windows/package-manager/winget/), included with current App Installer. Run `winget --version` to check your setup. If the command is missing, install or update App Installer. Windows Terminal is recommended for the best display.
 
@@ -57,6 +50,13 @@ If you enable scheduled update checks with a manually extracted copy, keep the f
 Portable downloads are currently unsigned. If Windows shows a SmartScreen warning, verify that the file came from this repository's release page and compare its SHA-256 hash with the release's `SHA256SUMS` file before choosing **More info → Run anyway**. You can also right-click the downloaded file, open **Properties**, and select **Unblock** when Windows offers it. See [code signing](https://github.com/harder/wingetscout/blob/main/docs/signing-and-distribution.md) for the current signing status.
 
 ## What you can do
+
+**New in [v1.1.2](https://github.com/harder/wingetscout/releases/tag/v1.1.2):** Dialog selection and scrolling fixes, refreshed text parsing, and updated runtime libraries. See the [release notes](https://github.com/harder/wingetscout/blob/main/docs/releases/1.1.2.md) for full details and release history.
+
+![Scout search results and package details in the Sage theme, using sample data](site/media/scout-sage-search.png)
+
+[Watch search in action](site/media/scout-search-demo.gif) · [Watch the upgrades view](site/media/scout-upgrades-demo.gif) · [See all four themes](https://wingetscout.com/#themes).
+These captures use Scout's safe `--mock` mode and show sample packages.
 
 - **Search:** Find packages across available WinGet sources, inspect publisher, version, description, links, and other details, then install a package or choose a specific version.
 - **Review an install plan:** Mark search results with `Space`, then press `i` or `B` to preview the whole selection, including hidden packages. Scout checks the installed inventory and marks entries it cannot resolve or install.
