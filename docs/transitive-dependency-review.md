@@ -31,6 +31,8 @@ and [xUnit release notes](https://xunit.net/releases/v3/4.0.4).
   key mapping, and ListView layout changes. The input fixes apply to
   Scout through Terminal.Gui when released. Scout's existing summary
   rows fit on one line and need no new ListView layout API.
+  The preview passed all 776 .NET 10 tests and the mock startup smoke
+  in an isolated checkout.
 - **Filesystem abstractions.** The
   [23.1.1 patch](https://github.com/TestableIO/System.IO.Abstractions/releases/tag/v23.1.1)
   adjusts test-provider behavior such as file sharing and filename handling.
