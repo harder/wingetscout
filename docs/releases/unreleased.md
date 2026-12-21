@@ -1,5 +1,9 @@
 # Unreleased
 
+- Retarget to .NET 11, simplify Windows subprocess startup using the runtime’s
+  suspended-start/handle APIs, and reduce allocations in terminal text clipping.
+  The x64 native builds now require x86-64-v2 CPUs; ARM64 minimum is unchanged.
+  Keep scheduled times in canonical 00:00–23:59 format on the new runtime.
 - Use English WinGet CLI labels when the installed CLI supports the output-locale
   option; retain legacy parsing for older releases.
 - Validate exact COM lookup identity and source, reject ambiguous/truncated matches,

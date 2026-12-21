@@ -102,7 +102,7 @@ jobs:
       - name: Run tests
         run: node .github/scripts/ci-command.js managed-tests dotnet test --project tests/WinGetScout.Tests.csproj -c Release --no-restore --minimum-expected-tests 245
       - name: Smoke test
-        run: node .github/scripts/ci-command.js managed-smoke dotnet run --project WinGetScout.csproj -c Release -f net10.0 --no-restore -- --smoke
+        run: node .github/scripts/ci-command.js managed-smoke dotnet run --project WinGetScout.csproj -c Release -f net11.0 --no-restore -- --smoke
 
       - name: Upload failure diagnostics
         if: failure()
@@ -129,7 +129,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - name: Setup .NET 10
+      - name: Setup .NET 11
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
         with:
           global-json-file: global.json
@@ -147,7 +147,7 @@ jobs:
       - name: AOT publish ${{ matrix.rid }}
         run: >
           dotnet publish -c Release
-          -f net10.0-windows10.0.26100.0
+          -f net11.0-windows10.0.26100.0
           -r ${{ matrix.rid }}
           -o publish/${{ matrix.rid }}
           -p:RestoreLockedMode=true
