@@ -6,8 +6,8 @@ for prerequisites and manual downloads.
 Press `?` in Scout for the current in-app shortcut reference. This guide
 explains the main workflows and where their results are stored.
 
-This guide describes v1.1.1. See the [release notes](releases/1.1.1.md) for
-the compact layouts, simpler Details, and rendering improvements.
+This guide describes Scout 1.2.0. See the [release notes](releases/1.2.0.md)
+for terminal text selection, WinGet compatibility changes, and runtime requirements.
 
 A one-cell `✓` in the left marker column identifies
 marked Search and Upgrades packages; `◆` identifies the current marked row.
@@ -28,7 +28,7 @@ detail pane. Use `←`/`→` or `1`/`2`/`3` to switch tabs, `↑`/`↓` or
 `Home`/`End` to jump to the first or last row. Moving beyond either end keeps
 focus in the list. Use `Tab`/`Shift+Tab` to move focus between list and
 detail. You can also click a tab or package row and scroll with the mouse.
-In builds with the F2 text-selection shortcut, press `F2` to pause Scout's
+Press `F2` to pause Scout's
 mouse controls and select visible text (such as a package ID or diagnostic
 message) with your terminal's own selection gestures. Use the terminal's copy
 shortcut (for example Ctrl+Shift+C in Windows Terminal, not Scout's Ctrl+C

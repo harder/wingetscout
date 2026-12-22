@@ -163,6 +163,9 @@ remains explicit and does not establish which installer execution will choose.
 `WinGetScout.csproj` has a cross-platform `net11.0` target for mock and CLI
 work and a Windows target that includes COM. `global.json` pins the SDK;
 lock files cover the normal app, the MSIX Identity variant, and tests.
+Windows releases are self-contained Native AOT builds. The x64 build requires
+an x86-64-v2 CPU. The project currently pairs the WinGet COM projection and
+in-process engine at `1.29.380`.
 `.github/workflows/ci.yml` builds and tests, while
 `.github/workflows/release.yml` publishes x64 and ARM64 assets,
 checksums, and attestations. The portable ZIP keeps the COM companion

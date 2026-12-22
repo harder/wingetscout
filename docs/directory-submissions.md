@@ -1,6 +1,7 @@
 # Other places to list Scout for WinGet
 
-Use the [current release](releases/1.1.2.md) and the existing website previews.
+Use the [latest published release](https://github.com/harder/wingetscout/releases/latest)
+and the [website previews](https://wingetscout.com/#themes).
 The [WinGet community package](https://github.com/microsoft/winget-pkgs/pull/451328) is registered as `Harder.WinGetScout`.
 Confirm the current catalog version before submitting version-specific copy.
 

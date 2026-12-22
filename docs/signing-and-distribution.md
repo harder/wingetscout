@@ -23,7 +23,7 @@ Signed **MSIX** is a later distribution option. It supplies Windows package iden
 
 GitHub releases can ship while a WinGet submission is under review. Bump
 `WinGetScout.csproj` to a new version, merge it into `main`, and push a matching
-`v<version>` tag on that commit. The release workflow checks the version and
+`vMAJOR.MINOR.PATCH` tag on that commit. The release workflow checks the version and
 main ancestry, stages and verifies all assets, and publishes the release.
 Add version-specific notes in `docs/releases/<version>.md`; the workflow includes
 them alongside download instructions and GitHub's generated change list.
@@ -39,7 +39,7 @@ their three-file WinGet manifest set as the `winget-manifests-<version>` workflo
 artifact. To regenerate and validate that set locally:
 
 ```powershell
-$version = '1.1.0' # substitute an already published release
+$version = '1.2.0' # substitute an already published release
 pwsh ./packaging/prepare-winget-submission.ps1 -Version $version
 ```
 
