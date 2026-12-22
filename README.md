@@ -22,7 +22,7 @@ Open a **new terminal** and run `wingetscout`. WinGet selects the x64 or ARM64 b
 
 To update Scout, run `winget upgrade Harder.WinGetScout`. If WinGet cannot find the package, run `winget source update --name winget` and retry. New versions appear on [GitHub Releases](https://github.com/harder/wingetscout/releases/latest) as soon as they ship and in WinGet after the catalog update is accepted.
 
-Scout requires Windows 10 or 11 and [WinGet](https://learn.microsoft.com/windows/package-manager/winget/), included with current App Installer. Run `winget --version` to check your setup. If the command is missing, install or update App Installer. The native x64 builds require an x86-64-v2 CPU (.NET 11 raises the x64 baseline); the ARM64 minimum is unchanged ([hardware requirements](https://learn.microsoft.com/dotnet/core/compatibility/jit/11/minimum-hardware-requirements)). Windows Terminal is recommended for the best display.
+Scout requires a [Windows 10 or 11 version supported by .NET 11](https://learn.microsoft.com/dotnet/core/install/windows#supported-versions) and [WinGet](https://learn.microsoft.com/windows/package-manager/winget/), included with current App Installer. Run `winget --version` to check your setup. If the command is missing, install or update App Installer. The native x64 builds require an x86-64-v2 CPU (.NET 11 raises the x64 baseline); the ARM64 minimum is unchanged ([hardware requirements](https://learn.microsoft.com/dotnet/core/compatibility/jit/11/minimum-hardware-requirements)). Windows Terminal is recommended for the best display.
 
 ### Manual downloads
 
