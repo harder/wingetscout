@@ -39,7 +39,9 @@ their three-file WinGet manifest set as the `winget-manifests-<version>` workflo
 artifact. To regenerate and validate that set locally:
 
 ```powershell
-$version = '1.2.0' # substitute an already published release
+$tag = gh release view --repo harder/wingetscout --json tagName --jq '.tagName'
+if ($LASTEXITCODE -ne 0) { throw 'Could not find the latest published release' }
+$version = $tag.TrimStart('v')
 pwsh ./packaging/prepare-winget-submission.ps1 -Version $version
 ```
 
