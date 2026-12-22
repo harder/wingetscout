@@ -6,12 +6,14 @@ Start with the [README](../README.md) for installation and a quick tour, or
 Install Scout with `winget install Harder.WinGetScout`.
 See the [installation guide](../README.md#install) for setup and updates.
 
-These guides describe [v1.1.2](https://github.com/harder/wingetscout/releases/tag/v1.1.2).
-See the [1.1.2 release notes](releases/1.1.2.md) for the changes since v1.1.1.
+These guides describe Scout 1.2.0. See the [release notes](releases/1.2.0.md)
+for changes since 1.1.2 and [GitHub Releases](https://github.com/harder/wingetscout/releases/latest)
+for downloads.
 
 | Guide | Use it for |
 | --- | --- |
-| [Unreleased changes](releases/unreleased.md) | Changes under development after 1.1.2 |
+| [Unreleased changes](releases/unreleased.md) | Changes under development after 1.2.0 |
+| [1.2.0 release notes](releases/1.2.0.md) | Terminal text selection, WinGet compatibility, and .NET 11 Native AOT |
 | [1.1.2 release notes](releases/1.1.2.md) | Dialog compatibility fixes and updated runtime/test dependencies |
 | [Terminal.Gui update review](terminal-gui-update-review.md) | Upstream fixes, adoption decisions, and compatibility validation |
 | [Transitive dependency review](transitive-dependency-review.md) | Runtime/test dependency overrides and the Application Insights compatibility bound |

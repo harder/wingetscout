@@ -20,9 +20,9 @@ winget install Harder.WinGetScout
 
 Open a **new terminal** and run `wingetscout`. WinGet selects the x64 or ARM64 build, keeps the COM companion files together, and adds the command to your user `PATH`. No separate .NET runtime is required.
 
-To update Scout, run `winget upgrade Harder.WinGetScout`. If WinGet cannot find the package, run `winget source update --name winget` and retry.
+To update Scout, run `winget upgrade Harder.WinGetScout`. If WinGet cannot find the package, run `winget source update --name winget` and retry. New versions appear on [GitHub Releases](https://github.com/harder/wingetscout/releases/latest) as soon as they ship and in WinGet after the catalog update is accepted.
 
-Scout requires Windows 10 or 11 and [WinGet](https://learn.microsoft.com/windows/package-manager/winget/), included with current App Installer. Run `winget --version` to check your setup. If the command is missing, install or update App Installer. The native x64 builds require an x86-64-v2 CPU (.NET 11 raises the x64 baseline); the ARM64 minimum is unchanged ([hardware requirements](https://learn.microsoft.com/dotnet/core/compatibility/jit/11/minimum-hardware-requirements)). Windows Terminal is recommended for the best display.
+Scout requires a [Windows 10 or 11 version supported by .NET 11](https://learn.microsoft.com/dotnet/core/install/windows#supported-versions) and [WinGet](https://learn.microsoft.com/windows/package-manager/winget/), included with current App Installer. Run `winget --version` to check your setup. If the command is missing, install or update App Installer. The native x64 builds require an x86-64-v2 CPU (.NET 11 raises the x64 baseline); the ARM64 minimum is unchanged ([hardware requirements](https://learn.microsoft.com/dotnet/core/compatibility/jit/11/minimum-hardware-requirements)). Windows Terminal is recommended for the best display.
 
 ### Manual downloads
 
@@ -51,7 +51,7 @@ Portable downloads are currently unsigned. If Windows shows a SmartScreen warnin
 
 ## What you can do
 
-**New in [v1.1.2](https://github.com/harder/wingetscout/releases/tag/v1.1.2):** Dialog selection and scrolling fixes, refreshed text parsing, and updated runtime libraries. See the [release notes](https://github.com/harder/wingetscout/blob/main/docs/releases/1.1.2.md) for full details and release history.
+**New in 1.2.0.** Press `F2` to select and copy visible text in your terminal. Scout also improves WinGet CLI compatibility on localized systems, validates COM package lookups, and ships on .NET 11 Native AOT. See the [1.2.0 release notes](https://github.com/harder/wingetscout/blob/main/docs/releases/1.2.0.md).
 
 ![Scout search results and package details in the Sage theme, using sample data](site/media/scout-sage-search.png)
 
@@ -88,6 +88,7 @@ The **Search**, **Installed**, and **Upgrades** tabs share a package list and de
 | `e` | Export the visible list to CSV |
 | `p` / `P` | Pin or unpin a package / cycle the pin filter |
 | `Esc` | Cancel input or pending work; otherwise clear all marks, including hidden ones |
+| `F2` | Toggle terminal text selection and Scout mouse controls |
 | `t` / `?` / `q` | Choose a theme / open help / quit |
 | `Ctrl+Q` | Quit from any field or dialog, including nested reviews |
 
@@ -125,7 +126,7 @@ Scout for WinGet is [MIT licensed](LICENSE). WinGet is maintained by [Microsoft]
 
 ## Development
 
-Development requires the .NET 11 SDK. The application targets both `net11.0` (cross-platform UI and CLI/mock backends) and `net11.0-windows10.0.26100.0` (Windows COM backend). A Native AOT publish requires Windows and Visual Studio C++ build tools.
+Development requires the .NET 11 SDK version pinned in [`global.json`](https://github.com/harder/wingetscout/blob/main/global.json). The application targets both `net11.0` (cross-platform UI and CLI/mock backends) and `net11.0-windows10.0.26100.0` (Windows COM backend). A Windows Native AOT publish requires Windows and Visual Studio C++ build tools.
 
 ### Build from source
 

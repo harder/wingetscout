@@ -4,6 +4,8 @@ Scout for WinGet is a terminal app for managing Windows packages. Contributions 
 
 ## Dev setup
 
+Install the .NET 11 SDK version pinned in [`global.json`](global.json). The pin requires an exact match.
+
 ```bash
 git clone https://github.com/harder/wingetscout
 cd wingetscout
@@ -11,7 +13,7 @@ dotnet test --project tests/WinGetScout.Tests.csproj
 dotnet run -f net11.0 -- --mock           # UI iteration, any host
 ```
 
-Building the actual AOT binary requires a **Windows host** with Visual Studio Build Tools (C++ workload). See [Build from source](README.md#build-from-source).
+Publishing the Windows Native AOT binary requires a **Windows host** with Visual Studio Build Tools (C++ workload). See [Build from source](README.md#build-from-source).
 
 ## Working on a change
 
